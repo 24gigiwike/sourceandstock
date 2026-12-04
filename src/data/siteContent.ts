@@ -285,6 +285,7 @@ export interface ServiceLevel {
   id: string;
   index: string;
   name: string;
+  orderThreshold: string;
   lead: string;
   description: string;
   ctaLabel: string;
@@ -295,7 +296,9 @@ export const SERVICE_LEVELS_INTRO = {
   eyebrow: 'Service Levels',
   heading: 'Get us at the level that works for you.',
   supportingCopy:
-    "Whether you need a little help, a little more, or want us to take care of the whole thing, there's a Source&Stock experience that fits. Choose what works for you, whenever you need us.",
+    "Whether you're placing a smaller order or sourcing for something bigger, there's a Source&Stock experience to match. Choose the level that fits your order and let us handle the sourcing.",
+  thresholdNote:
+    'These ranges reflect your order value—no memberships, registrations, or recurring fees.',
 };
 
 export const SERVICE_LEVELS: ServiceLevel[] = [
@@ -303,6 +306,7 @@ export const SERVICE_LEVELS: ServiceLevel[] = [
     id: 'easy',
     index: '01',
     name: 'Easy',
+    orderThreshold: '₦30,000 – ₦49,000',
     lead: 'For when you know what you need and just want help getting it.',
     description:
       'Share the list you already have in mind and let our team take care of the run. Straightforward, friendly sourcing so your items get picked up and sorted without disrupting your day.',
@@ -313,6 +317,7 @@ export const SERVICE_LEVELS: ServiceLevel[] = [
     id: 'extra',
     index: '02',
     name: 'Extra',
+    orderThreshold: '₦50,000 – ₦99,000',
     lead: 'For when you need a little more help bringing everything together.',
     description:
       'Designed for more involved requests across multiple items, preferred choices, or different stops—giving you attentive support to pull the whole order into place cleanly.',
@@ -323,6 +328,7 @@ export const SERVICE_LEVELS: ServiceLevel[] = [
     id: 'everything',
     index: '03',
     name: 'Everything',
+    orderThreshold: '₦100,000 and above',
     lead: "For when you'd rather hand over the list and let us handle the sourcing.",
     description:
       'Our most hands-off sourcing experience. Pass your requirements across and step back while we work through the sourcing, confirm the details with you, and coordinate getting it to you.',

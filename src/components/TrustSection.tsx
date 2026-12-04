@@ -1,10 +1,18 @@
 import { motion } from 'motion/react';
 import { TRUST_PRINCIPLES } from '../data/siteContent';
+import { MobileTrustJourney } from './MobileTrustJourney';
 
 export function TrustSection() {
   return (
-    <section id="trust" className="bg-white py-20 md:py-28 border-b border-border-grey">
-      <div className="mx-auto max-w-7xl px-6 md:px-10">
+    <section
+      id="trust"
+      className="bg-deep-green md:bg-white py-14 md:py-28 border-b border-border-grey overflow-x-clip"
+    >
+      {/* Mobile-only (<768px) Connected Horizontal Journey */}
+      <MobileTrustJourney />
+
+      {/* Tablet & Desktop (>=768px) — Preserved Unchanged */}
+      <div className="hidden md:block mx-auto max-w-7xl px-6 md:px-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 pb-12 border-b border-border-grey">
           <div className="lg:col-span-5">
             <p className="text-xs uppercase tracking-[0.2em] text-warm-gold font-medium">

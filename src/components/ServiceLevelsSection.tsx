@@ -42,7 +42,17 @@ export function ServiceLevelsSection() {
                   {level.name}
                 </h3>
 
-                <p className="mt-3 font-serif italic text-xl leading-[1.4] text-deep-green">
+                {/* Prominent Order-Value Threshold */}
+                <div className="mt-4 pb-5 border-b border-border-grey">
+                  <p className="text-[11px] uppercase tracking-[0.18em] text-muted-grey">
+                    Order value
+                  </p>
+                  <p className="mt-1 font-serif text-2xl sm:text-[1.7rem] font-semibold tracking-tight text-deep-green tabular-nums">
+                    {level.orderThreshold}
+                  </p>
+                </div>
+
+                <p className="mt-5 font-serif italic text-xl leading-[1.4] text-deep-green">
                   {level.lead}
                 </p>
 
@@ -61,6 +71,10 @@ export function ServiceLevelsSection() {
             </motion.article>
           ))}
         </div>
+
+        <p className="mt-8 text-xs tracking-wide text-muted-grey">
+          {SERVICE_LEVELS_INTRO.thresholdNote}
+        </p>
       </div>
     </section>
   );
