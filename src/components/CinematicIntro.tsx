@@ -23,7 +23,7 @@ export function CinematicIntro({ onComplete }: CinematicIntroProps) {
   );
   const [exiting, setExiting] = useState(false);
 
-  // Preload official logo asset immediately so Scene 5 renders without delay
+  // Preload official logo asset immediately so the logo reveal renders without delay
   useEffect(() => {
     const img = new Image();
     img.referrerPolicy = 'no-referrer';
@@ -32,22 +32,25 @@ export function CinematicIntro({ onComplete }: CinematicIntroProps) {
 
   useEffect(() => {
     if (prefersReducedMotion) {
-      const fadeTimer = window.setTimeout(() => setExiting(true), 1200);
-      const doneTimer = window.setTimeout(() => onComplete(), 1700);
+      const fadeTimer = window.setTimeout(() => setExiting(true), 550);
+      const doneTimer = window.setTimeout(() => onComplete(), 900);
       return () => {
         window.clearTimeout(fadeTimer);
         window.clearTimeout(doneTimer);
       };
     }
 
+    // Strict 5,000ms total splash budget matching the scene schedule:
+    // 0.0-0.8s Scene 1 | 0.8-1.8s Scene 2 | 1.8-2.5s Scene 3 | 2.5-3.2s Scene 4
+    // 3.2-3.5s Text fade-out | 3.5-4.3s Logo reveal | 4.3-5.0s Homepage transition
     const timers: number[] = [];
 
-    timers.push(window.setTimeout(() => setScene('scene2'), 2100));
-    timers.push(window.setTimeout(() => setScene('scene3'), 4350));
-    timers.push(window.setTimeout(() => setScene('scene4'), 6000));
-    timers.push(window.setTimeout(() => setScene('logo'), 7600));
-    timers.push(window.setTimeout(() => setExiting(true), 8850));
-    timers.push(window.setTimeout(() => onComplete(), 9450));
+    timers.push(window.setTimeout(() => setScene('scene2'), 680));
+    timers.push(window.setTimeout(() => setScene('scene3'), 1680));
+    timers.push(window.setTimeout(() => setScene('scene4'), 2380));
+    timers.push(window.setTimeout(() => setScene('logo'), 3200));
+    timers.push(window.setTimeout(() => setExiting(true), 4300));
+    timers.push(window.setTimeout(() => onComplete(), 5000));
 
     return () => {
       timers.forEach((id) => window.clearTimeout(id));
@@ -58,8 +61,10 @@ export function CinematicIntro({ onComplete }: CinematicIntroProps) {
     <motion.div
       initial={{ opacity: 1 }}
       animate={{ opacity: exiting ? 0 : 1 }}
-      transition={{ duration: 0.6, ease: EASE_EDITORIAL }}
-      className="fixed inset-0 z-50 flex items-center justify-center bg-warm-ivory px-6 select-none"
+      transition={{ duration: prefersReducedMotion ? 0.35 : 0.65, ease: EASE_EDITORIAL }}
+      className={`fixed inset-0 z-50 flex items-center justify-center bg-warm-ivory px-6 select-none ${
+        exiting ? 'pointer-events-none' : ''
+      }`}
       aria-label="Source&Stock brand introduction"
     >
       <div className="w-full max-w-xl mx-auto text-center">
@@ -69,17 +74,17 @@ export function CinematicIntro({ onComplete }: CinematicIntroProps) {
               key="scene1"
               initial={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              transition={{ duration: 0.26, ease: EASE_EDITORIAL }}
+              transition={{ duration: 0.12, ease: EASE_EDITORIAL }}
             >
               <p className="font-serif text-[1.65rem] sm:text-[2.1rem] md:text-[2.35rem] leading-[1.35] font-medium text-deep-green">
                 {SCENE_1_WORDS.map((word, idx) => (
                   <motion.span
                     key={`s1-${idx}`}
-                    initial={{ opacity: 0, y: 4 }}
+                    initial={{ opacity: 0, y: 3 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{
-                      duration: 0.26,
-                      delay: 0.1 + idx * 0.11,
+                      duration: 0.14,
+                      delay: 0.02 + idx * 0.055,
                       ease: EASE_EDITORIAL,
                     }}
                     className="inline-block mr-[0.26em] last:mr-0"
@@ -94,20 +99,19 @@ export function CinematicIntro({ onComplete }: CinematicIntroProps) {
           {scene === 'scene2' && (
             <motion.div
               key="scene2"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
+              initial={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              transition={{ duration: 0.26, ease: EASE_EDITORIAL }}
+              transition={{ duration: 0.12, ease: EASE_EDITORIAL }}
             >
               <p className="font-serif text-[1.6rem] sm:text-[2.05rem] md:text-[2.3rem] leading-[1.38] font-normal text-evergreen">
                 {SCENE_2_WORDS.map((word, idx) => (
                   <motion.span
                     key={`s2-${idx}`}
-                    initial={{ opacity: 0, y: 4 }}
+                    initial={{ opacity: 0, y: 3 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{
-                      duration: 0.26,
-                      delay: 0.1 + idx * 0.115,
+                      duration: 0.14,
+                      delay: 0.02 + idx * 0.06,
                       ease: EASE_EDITORIAL,
                     }}
                     className="inline-block mr-[0.26em] last:mr-0"
@@ -122,20 +126,19 @@ export function CinematicIntro({ onComplete }: CinematicIntroProps) {
           {scene === 'scene3' && (
             <motion.div
               key="scene3"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
+              initial={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              transition={{ duration: 0.26, ease: EASE_EDITORIAL }}
+              transition={{ duration: 0.12, ease: EASE_EDITORIAL }}
             >
               <p className="font-serif text-[1.65rem] sm:text-[2.1rem] md:text-[2.35rem] leading-[1.35] font-normal text-deep-green">
                 {SCENE_3_WORDS.map((word, idx) => (
                   <motion.span
                     key={`s3-${idx}`}
-                    initial={{ opacity: 0, y: 4 }}
+                    initial={{ opacity: 0, y: 3 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{
-                      duration: 0.26,
-                      delay: 0.1 + idx * 0.12,
+                      duration: 0.14,
+                      delay: 0.02 + idx * 0.06,
                       ease: EASE_EDITORIAL,
                     }}
                     className="inline-block mr-[0.26em] last:mr-0"
@@ -150,20 +153,19 @@ export function CinematicIntro({ onComplete }: CinematicIntroProps) {
           {scene === 'scene4' && (
             <motion.div
               key="scene4"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
+              initial={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              transition={{ duration: 0.28, ease: EASE_EDITORIAL }}
+              transition={{ duration: 0.3, ease: EASE_EDITORIAL }}
             >
               <p className="font-serif text-[1.7rem] sm:text-[2.15rem] md:text-[2.45rem] leading-[1.35] font-medium text-deep-green">
                 {SCENE_4_PREFIX.map((word, idx) => (
                   <motion.span
                     key={`s4-pre-${idx}`}
-                    initial={{ opacity: 0, y: 4 }}
+                    initial={{ opacity: 0, y: 3 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{
-                      duration: 0.26,
-                      delay: 0.1 + idx * 0.12,
+                      duration: 0.14,
+                      delay: 0.02 + idx * 0.06,
                       ease: EASE_EDITORIAL,
                     }}
                     className="inline-block mr-[0.26em]"
@@ -175,11 +177,11 @@ export function CinematicIntro({ onComplete }: CinematicIntroProps) {
                   {SCENE_4_EMPHASIS.map((word, idx) => (
                     <motion.span
                       key={`s4-emp-${idx}`}
-                      initial={{ opacity: 0, y: 4 }}
+                      initial={{ opacity: 0, y: 3 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{
-                        duration: 0.26,
-                        delay: 0.34 + idx * 0.12,
+                        duration: 0.14,
+                        delay: 0.14 + idx * 0.06,
                         ease: EASE_EDITORIAL,
                       }}
                       className="inline-block italic font-semibold text-evergreen mr-[0.26em] last:mr-0"
@@ -197,7 +199,7 @@ export function CinematicIntro({ onComplete }: CinematicIntroProps) {
               key="logo"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              transition={{ duration: 0.5, ease: EASE_EDITORIAL }}
+              transition={{ duration: 0.3, ease: EASE_EDITORIAL }}
               className="flex items-center justify-center min-h-[120px]"
             >
               <img
