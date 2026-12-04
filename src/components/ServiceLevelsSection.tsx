@@ -1,0 +1,67 @@
+import { motion } from 'motion/react';
+import { SERVICE_LEVELS, SERVICE_LEVELS_INTRO } from '../data/siteContent';
+import { WhatsAppCTA } from './WhatsAppCTA';
+
+export function ServiceLevelsSection() {
+  return (
+    <section
+      id="service-levels"
+      className="bg-warm-ivory py-20 md:py-28 border-b border-border-grey"
+    >
+      <div className="mx-auto max-w-7xl px-6 md:px-10">
+        <div className="max-w-2xl pb-12 border-b border-border-grey">
+          <p className="text-xs uppercase tracking-[0.2em] text-warm-gold font-medium">
+            {SERVICE_LEVELS_INTRO.eyebrow}
+          </p>
+          <h2 className="mt-3 font-serif text-[clamp(2rem,3.6vw,3.25rem)] leading-[1.1] font-medium text-evergreen">
+            {SERVICE_LEVELS_INTRO.heading}
+          </h2>
+          <p className="mt-4 text-base leading-[1.7] text-charcoal/85">
+            {SERVICE_LEVELS_INTRO.supportingCopy}
+          </p>
+        </div>
+
+        <div className="mt-12 grid grid-cols-1 lg:grid-cols-3 gap-8">
+          {SERVICE_LEVELS.map((level, idx) => (
+            <motion.article
+              key={level.id}
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.45, delay: idx * 0.07, ease: [0.16, 1, 0.3, 1] }}
+              className="flex flex-col justify-between bg-white border border-border-grey p-7 md:p-9"
+            >
+              <div>
+                <div className="pb-4 border-b border-border-grey">
+                  <span className="font-serif text-base text-warm-gold tabular-nums tracking-wider">
+                    {level.index}
+                  </span>
+                </div>
+
+                <h3 className="mt-6 font-serif text-4xl font-medium tracking-tight text-evergreen">
+                  {level.name}
+                </h3>
+
+                <p className="mt-3 font-serif italic text-xl leading-[1.4] text-deep-green">
+                  {level.lead}
+                </p>
+
+                <p className="mt-4 text-sm md:text-[15px] leading-[1.75] text-charcoal/85">
+                  {level.description}
+                </p>
+              </div>
+
+              <div className="mt-8 pt-6 border-t border-border-grey">
+                <WhatsAppCTA
+                  entryKey={level.whatsappKey}
+                  label={level.ctaLabel}
+                  variant="outline"
+                />
+              </div>
+            </motion.article>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}

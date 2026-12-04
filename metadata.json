@@ -1,0 +1,6 @@
+{
+  "name": "Source&Stock",
+  "description": "Personal sourcing and shopping concierge service across Groceries, Household, Airbnb, Corporate, and Events. Source. Stock. Sorted.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
