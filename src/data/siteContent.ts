@@ -336,3 +336,73 @@ export const SERVICE_LEVELS: ServiceLevel[] = [
     whatsappKey: 'everything',
   },
 ];
+
+export interface SourceCoreValue {
+  index: string;
+  letter: 'S' | 'O' | 'U' | 'R' | 'C' | 'E';
+  title: string;
+  description: string;
+}
+
+export const BRAND_IDENTITY_CONTENT = {
+  brandTitle: 'SOURCE & STOCK',
+  brandTagline: 'Source. Stock. Sorted.',
+  mission: {
+    heading: 'Our Mission',
+    body: 'To simplify everyday living and business operations by providing reliable, convenient and efficient sourcing, shopping and procurement services. We are committed to helping individuals, families and businesses access quality products and essential supplies through thoughtful sourcing, dependable service and seamless delivery.',
+  },
+  vision: {
+    heading: 'Our Vision',
+    body: 'To become a leading and trusted procurement and provisioning company, transforming how individuals, families and businesses source and manage their everyday needs across homes, hospitality, corporate spaces and beyond.',
+  },
+  valuesHeading: 'Our Core Values — SOURCE',
+  values: [
+    {
+      index: '01',
+      letter: 'S',
+      title: 'Service Excellence',
+      description:
+        "We are committed to providing exceptional, personalised service that consistently meets and exceeds our clients' expectations.",
+    },
+    {
+      index: '02',
+      letter: 'O',
+      title: 'Ownership',
+      description:
+        "We take responsibility for every assignment, treating our clients' needs, resources and expectations with care and commitment.",
+    },
+    {
+      index: '03',
+      letter: 'U',
+      title: 'Uncompromising Quality',
+      description:
+        'We maintain high standards in the products we source, the suppliers we engage and the services we deliver.',
+    },
+    {
+      index: '04',
+      letter: 'R',
+      title: 'Reliability',
+      description:
+        'We honour our commitments and strive to be a dependable partner our clients can confidently trust.',
+    },
+    {
+      index: '05',
+      letter: 'C',
+      title: 'Convenience',
+      description:
+        'We simplify shopping and procurement by saving our clients time, reducing stress and making essential supplies easier to access.',
+    },
+    {
+      index: '06',
+      letter: 'E',
+      title: 'Efficiency',
+      description:
+        'We value organisation, prompt execution, smart sourcing and seamless delivery in everything we do.',
+    },
+  ] as SourceCoreValue[],
+};
+
+export const INTRO_FLYER = {
+  imageUrl: 'https://media.broadbrand.com.ng/image/IMG_8960.JPG.jpeg',
+  alt: 'Source&Stock — Your Market Errands, Our Service!',
+};

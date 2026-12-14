@@ -10,7 +10,9 @@ import { Header } from './components/Header';
 import { HeroSection } from './components/HeroSection';
 import { FounderSection } from './components/FounderSection';
 import { BrandStorySection } from './components/BrandStorySection';
+import { BrandIdentitySection } from './components/BrandIdentitySection';
 import { HowItWorksSection } from './components/HowItWorksSection';
+import { CampaignFlyersSection } from './components/CampaignFlyersSection';
 import { TrustSection } from './components/TrustSection';
 import { TestimonialsSection } from './components/TestimonialsSection';
 import { ServiceLevelsSection } from './components/ServiceLevelsSection';
@@ -59,8 +61,10 @@ export default function App() {
 
         <main id="main-content" className="flex-1">
           <HeroSection />
+          <CampaignFlyersSection />
           <FounderSection />
           <BrandStorySection />
+          <BrandIdentitySection />
           <HowItWorksSection />
           <TrustSection />
           <TestimonialsSection />
