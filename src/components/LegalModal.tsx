@@ -74,10 +74,10 @@ export function LegalModal({ documentType, onClose }: LegalModalProps) {
                     registrations, account logins, or stored payment credentials.
                   </p>
                   <p>
-                    Information you choose to share directly during a WhatsApp sourcing
-                    conversation—such as shopping lists, item preferences, and delivery
-                    instructions—is used exclusively to verify availability, confirm costs,
-                    and coordinate your delivery.
+                    Information you choose to share directly when reaching out through
+                    WhatsApp or our social media channels—such as shopping lists, item
+                    preferences, and delivery instructions—is used exclusively to verify
+                    availability, confirm costs, and coordinate your delivery.
                   </p>
                   <p>
                     We do not sell, rent, or distribute client contact details or order
@@ -92,9 +92,10 @@ export function LegalModal({ documentType, onClose }: LegalModalProps) {
                     support across Groceries, Household, Airbnb, Corporate, and Events.
                   </p>
                   <p>
-                    All shopping inquiries are handled directly via WhatsApp conversation.
-                    Product availability, applicable shopping costs, and delivery charges are
-                    confirmed clearly with you before any purchase or dispatch is finalized.
+                    Shopping inquiries are handled directly through conversation on WhatsApp
+                    or our available social media channels. Product availability, applicable
+                    shopping costs, and delivery charges are confirmed clearly with you
+                    before any purchase or dispatch is finalized.
                   </p>
                   <p>
                     Our service levels—Easy, Extra, and Everything—describe flexible ways

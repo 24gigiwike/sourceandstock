@@ -10,11 +10,11 @@ export function HowItWorksSection() {
             How It Works
           </p>
           <h2 className="mt-3 font-serif text-[clamp(2rem,3.6vw,3.25rem)] leading-[1.1] font-medium text-white">
-            Four clear steps from your message to delivery.
+            Four clear steps from your first message to delivery.
           </h2>
           <p className="mt-4 text-base leading-[1.7] text-soft-sage/85">
-            Every request begins with a direct WhatsApp conversation and moves forward only
-            after availability and costs are confirmed with you.
+            Reach out through WhatsApp or any of our social media channels to get started—every
+            order moves forward only after availability and costs are confirmed with you.
           </p>
         </div>
 

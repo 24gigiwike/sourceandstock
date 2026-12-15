@@ -88,7 +88,7 @@ export function HeroSection() {
               How We Work
             </p>
             <p className="mt-1.5 font-serif text-xl text-charcoal">
-              Direct WhatsApp sourcing—no carts or forms
+              Reach us via WhatsApp or social media—no carts or forms
             </p>
           </div>
           <div>

@@ -1,3 +1,5 @@
+import { ArrowUpRight, Instagram, Linkedin, Facebook, MessageCircle } from 'lucide-react';
+import { getAvailableSocialChannels, type SocialPlatformId } from '../config/contact';
 import { getWhatsAppUrl, isWhatsAppConfigured } from '../config/whatsapp';
 import { BRAND_ASSETS, NAVIGATION_ITEMS, SERVICE_CATEGORIES } from '../data/siteContent';
 import { BrandLogo } from './BrandLogo';
@@ -7,10 +9,24 @@ interface FooterProps {
   onOpenLegal: (doc: LegalDocumentType) => void;
 }
 
+function SocialChannelIcon({ id }: { id: SocialPlatformId }) {
+  switch (id) {
+    case 'instagram':
+      return <Instagram className="h-4 w-4 shrink-0" aria-hidden="true" />;
+    case 'facebook':
+      return <Facebook className="h-4 w-4 shrink-0" aria-hidden="true" />;
+    case 'linkedin':
+      return <Linkedin className="h-4 w-4 shrink-0" aria-hidden="true" />;
+    default:
+      return <ArrowUpRight className="h-4 w-4 shrink-0" aria-hidden="true" />;
+  }
+}
+
 export function Footer({ onOpenLegal }: FooterProps) {
   const currentYear = new Date().getFullYear();
   const whatsappUrl = getWhatsAppUrl('general');
   const whatsappReady = isWhatsAppConfigured() && whatsappUrl;
+  const availableSocials = getAvailableSocialChannels();
 
   return (
     <footer className="bg-deep-green text-soft-sage border-t border-warm-ivory/10">
@@ -75,73 +91,64 @@ export function Footer({ onOpenLegal }: FooterProps) {
             </ul>
           </div>
 
-          {/* Concierge & Social Links */}
+          {/* Multi-Channel Contact & Verified Social Links */}
           <div className="lg:col-span-3 space-y-6">
             <div>
               <h3 className="font-sans text-xs uppercase tracking-[0.18em] text-warm-gold font-medium">
-                Concierge Desk
+                Get in Touch
               </h3>
-              <ul className="mt-4 space-y-2.5 text-sm text-soft-sage/85">
+              <p className="mt-4 text-sm leading-relaxed text-soft-sage/85">
+                Reach out. Wherever you are. Choose the channel that works best for you.
+              </p>
+
+              <ul className="mt-4 space-y-2.5 text-sm text-soft-sage/90">
                 <li>
                   {whatsappReady ? (
                     <a
                       href={whatsappUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="hover:text-white transition-colors"
+                      className="inline-flex items-center gap-2 hover:text-white transition-colors"
                     >
-                      WhatsApp Concierge
+                      <MessageCircle className="h-4 w-4 text-warm-gold shrink-0" aria-hidden="true" />
+                      <span>WhatsApp Concierge</span>
                     </a>
                   ) : (
                     <button
                       type="button"
                       onClick={(event) => event.preventDefault()}
-                      className="text-left hover:text-white transition-colors"
+                      className="inline-flex items-center gap-2 text-left hover:text-white transition-colors"
                     >
-                      WhatsApp Concierge
+                      <MessageCircle className="h-4 w-4 text-warm-gold shrink-0" aria-hidden="true" />
+                      <span>WhatsApp Concierge</span>
                     </button>
                   )}
-                </li>
-                <li className="text-xs text-soft-sage/75 leading-relaxed">
-                  Personal Sourcing &amp; Coordinated Delivery
                 </li>
               </ul>
             </div>
 
-            <div>
-              <h4 className="font-sans text-xs uppercase tracking-[0.18em] text-warm-gold font-medium">
-                Social
-              </h4>
-              <ul className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-soft-sage/85">
-                <li>
-                  <button
-                    type="button"
-                    onClick={(event) => event.preventDefault()}
-                    className="hover:text-white transition-colors py-1"
-                  >
-                    Instagram
-                  </button>
-                </li>
-                <li>
-                  <button
-                    type="button"
-                    onClick={(event) => event.preventDefault()}
-                    className="hover:text-white transition-colors py-1"
-                  >
-                    LinkedIn
-                  </button>
-                </li>
-                <li>
-                  <button
-                    type="button"
-                    onClick={(event) => event.preventDefault()}
-                    className="hover:text-white transition-colors py-1"
-                  >
-                    X
-                  </button>
-                </li>
-              </ul>
-            </div>
+            {availableSocials.length > 0 && (
+              <div>
+                <h4 className="font-sans text-xs uppercase tracking-[0.18em] text-warm-gold font-medium">
+                  Social Channels
+                </h4>
+                <ul className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-soft-sage/85">
+                  {availableSocials.map((channel) => (
+                    <li key={channel.id}>
+                      <a
+                        href={channel.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 hover:text-white transition-colors py-1"
+                      >
+                        <SocialChannelIcon id={channel.id} />
+                        <span>{channel.label}</span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
           </div>
         </div>
 

@@ -72,7 +72,8 @@ export const BRAND_STORY = {
     {
       number: '02',
       title: 'One clear conversation',
-      detail: 'No complicated forms or fragmented apps—just direct human dialogue via WhatsApp.',
+      detail:
+        'No complicated forms or fragmented apps—just direct human conversation on WhatsApp or social media.',
     },
     {
       number: '03',
@@ -177,9 +178,11 @@ export interface ProcessStage {
 export const HOW_IT_WORKS_STAGES: ProcessStage[] = [
   {
     step: '01',
-    title: 'Tell Us What You Need',
-    description: 'Start a conversation with Source&Stock on WhatsApp and explain your requirements.',
-    detail: 'Share your list, preferred brands, quantities, or context in plain conversation.',
+    title: 'Get in Touch',
+    description:
+      "Reach out through WhatsApp or any of our social media channels. Tell us what you need, and we'll take it from there.",
+    detail:
+      'Choose the channel that works best for you and share your list, preferences, or context.',
   },
   {
     step: '02',
@@ -242,7 +245,7 @@ export const TRUST_PRINCIPLES: TrustPrinciple[] = [
     index: '06',
     title: 'Attentive Customer Support',
     description:
-      'A responsive human team stays reachable on WhatsApp whenever you have questions, adjustments, or follow-up requests.',
+      'A responsive human team stays reachable across WhatsApp and our social channels whenever you have questions, adjustments, or follow-up requests.',
   },
 ];
 
@@ -261,7 +264,7 @@ export const CLIENT_TESTIMONIALS: ClientTestimonial[] = [
     serviceCategory: 'Groceries & Household',
     location: 'Ikoyi',
     quote:
-      '"Sending my weekly list on WhatsApp and having everything confirmed clearly beforehand changed how our week runs. Fresh produce, pantry staples, and household restocks arrive sorted without a single wasted Saturday morning."',
+      '"Sending my weekly list and having everything confirmed clearly beforehand changed how our week runs. Fresh produce, pantry staples, and household restocks arrive sorted without a single wasted Saturday morning."',
   },
   {
     id: 'testimonial-2',
