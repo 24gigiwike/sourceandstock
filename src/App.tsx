@@ -16,7 +16,6 @@ import { CampaignFlyersSection } from './components/CampaignFlyersSection';
 import { TrustSection } from './components/TrustSection';
 import { TestimonialsSection } from './components/TestimonialsSection';
 import { ServiceLevelsSection } from './components/ServiceLevelsSection';
-import { USACampaignSection } from './components/USACampaignSection';
 import { FinalConversionSection } from './components/FinalConversionSection';
 import { Footer } from './components/Footer';
 import { CampaignModal } from './components/CampaignModal';
@@ -71,7 +70,6 @@ export default function App() {
           <TrustSection />
           <TestimonialsSection />
           <ServiceLevelsSection />
-          <USACampaignSection />
           <FinalConversionSection />
         </main>
 
