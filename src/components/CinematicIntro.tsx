@@ -26,7 +26,6 @@ export function CinematicIntro({ onComplete }: CinematicIntroProps) {
   // Preload official logo asset immediately so the logo reveal renders without delay
   useEffect(() => {
     const img = new Image();
-    img.referrerPolicy = 'no-referrer';
     img.src = BRAND_ASSETS.logoUrl;
   }, []);
 
@@ -205,10 +204,11 @@ export function CinematicIntro({ onComplete }: CinematicIntroProps) {
               <img
                 src={BRAND_ASSETS.logoUrl}
                 alt="Source&Stock"
-                referrerPolicy="no-referrer"
+                width={96}
+                height={96}
                 loading="eager"
                 decoding="sync"
-                className="h-16 sm:h-20 md:h-24 w-auto object-contain"
+                className="h-16 sm:h-20 md:h-24 w-auto aspect-square object-contain"
               />
             </motion.div>
           )}

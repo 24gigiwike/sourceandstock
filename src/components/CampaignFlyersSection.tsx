@@ -1,9 +1,13 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { motion } from 'motion/react';
 import { INTRO_FLYER } from '../data/siteContent';
 
 export function CampaignFlyersSection() {
   const [failed, setFailed] = useState(false);
+
+  useEffect(() => {
+    setFailed(false);
+  }, [INTRO_FLYER.imageUrl]);
 
   return (
     <section
@@ -14,7 +18,7 @@ export function CampaignFlyersSection() {
         <motion.div
           initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.25 }}
+          viewport={{ once: true, amount: 'some' }}
           transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
           className="mx-auto flex flex-col items-center"
         >
@@ -30,8 +34,8 @@ export function CampaignFlyersSection() {
               <img
                 src={INTRO_FLYER.imageUrl}
                 alt={INTRO_FLYER.alt}
-                referrerPolicy="no-referrer"
-                loading="lazy"
+                referrerPolicy={INTRO_FLYER.imageUrl.startsWith('http') ? 'no-referrer' : undefined}
+                loading="eager"
                 decoding="async"
                 onError={() => setFailed(true)}
                 className="block w-full h-auto object-contain"

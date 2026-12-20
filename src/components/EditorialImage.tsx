@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { ImageOff } from 'lucide-react';
 
 interface EditorialImageProps {
@@ -20,6 +20,10 @@ export function EditorialImage({
 }: EditorialImageProps) {
   const [failed, setFailed] = useState(false);
 
+  useEffect(() => {
+    setFailed(false);
+  }, [src]);
+
   return (
     <figure className={`group ${className}`}>
       <div
@@ -29,7 +33,7 @@ export function EditorialImage({
           <img
             src={src}
             alt={alt}
-            referrerPolicy="no-referrer"
+            referrerPolicy={src.startsWith('http') ? 'no-referrer' : undefined}
             loading={priority ? 'eager' : 'lazy'}
             decoding={priority ? 'sync' : 'async'}
             onError={() => setFailed(true)}

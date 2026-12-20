@@ -19,9 +19,10 @@ export function BrandLogo({ variant = 'header' }: BrandLogoProps) {
           <img
             src={BRAND_ASSETS.logoUrl}
             alt="Source&Stock"
-            referrerPolicy="no-referrer"
+            width={40}
+            height={40}
             onError={() => setImageFailed(true)}
-            className="h-9 md:h-10 w-auto object-contain"
+            className="h-9 md:h-10 w-auto aspect-square object-contain"
           />
         ) : (
           <span className="font-serif text-xl md:text-2xl font-semibold tracking-tight text-evergreen whitespace-nowrap">
@@ -43,9 +44,10 @@ export function BrandLogo({ variant = 'header' }: BrandLogoProps) {
           <img
             src={BRAND_ASSETS.logoUrl}
             alt="Source&Stock — Source. Stock. Sorted."
-            referrerPolicy="no-referrer"
+            width={40}
+            height={40}
             onError={() => setImageFailed(true)}
-            className="h-10 w-auto object-contain"
+            className="h-10 w-auto aspect-square object-contain"
           />
         </span>
       ) : (

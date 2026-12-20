@@ -1,12 +1,19 @@
 import type { WhatsAppEntryKey } from '../config/whatsapp';
+import sourceStockLogo from '../assets/images/source-and-stock-logo.png';
+import heroEditorialKitchen from '../assets/images/hero_editorial_kitchen_1796378479489.jpg';
+import serviceGroceriesProduce from '../assets/images/service_groceries_produce_1796378480771.jpg';
+import serviceHouseholdEssentials from '../assets/images/service_household_essentials_1796378481728.jpg';
+import serviceAirbnbHospitality from '../assets/images/service_airbnb_hospitality_1796378481624.jpg';
+import serviceCorporatePantry from '../assets/images/service_corporate_pantry_1796378481386.jpg';
+import serviceEventsGathering from '../assets/images/service_events_gathering_1796378482038.jpg';
 
 export const BRAND_ASSETS = {
-  logoUrl: 'https://media.broadbrand.com.ng/image/IMG_4708.PNG',
+  logoUrl: sourceStockLogo,
   brandName: 'Source&Stock',
   tagline: 'Source. Stock. Sorted.',
   promise: 'Your needs. Our sourcing. Sorted.',
   principle: 'Make shopping feel taken care of.',
-  heroImage: '/src/assets/images/hero_editorial_kitchen_1796378479489.jpg',
+  heroImage: heroEditorialKitchen,
 };
 
 export interface FounderVideoConfig {
@@ -109,7 +116,7 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
     description:
       'Everyday food shopping and thoughtful grocery sourcing—from fresh produce and pantry staples to preferred household brands, selected to match how you actually cook and eat.',
     scopeNote: 'Fresh produce · Pantry staples · Specialty food runs',
-    image: '/src/assets/images/service_groceries_produce_1796378480771.jpg',
+    image: serviceGroceriesProduce,
     imageAlt: 'Fresh organic produce, herbs, figs, lemons, and crusty sourdough arranged on warm limestone',
     ctaLabel: 'Discuss Groceries',
     whatsappKey: 'groceries',
@@ -122,7 +129,7 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
     description:
       'Essential items and domestic restocking handled cleanly—cleaning supplies, toiletries, paper goods, and everyday home necessities coordinated before shelves run empty.',
     scopeNote: 'Home care · Personal essentials · Routine restocks',
-    image: '/src/assets/images/service_household_essentials_1796378481728.jpg',
+    image: serviceHouseholdEssentials,
     imageAlt: 'Amber apothecary bottles, waffle cotton towels, ceramic jars, and beeswax candles on a timber shelf',
     ctaLabel: 'Discuss Household',
     whatsappKey: 'household',
@@ -135,7 +142,7 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
     description:
       'Practical shopping and sourcing support for Airbnb hosts and short-let operators—guest welcome provisions, bathroom amenities, linens, and property restocking between stays.',
     scopeNote: 'Welcome provisions · Guest amenities · Turnover supplies',
-    image: '/src/assets/images/service_airbnb_hospitality_1796378481624.jpg',
+    image: serviceAirbnbHospitality,
     imageAlt: 'Sunlit boutique apartment dining table with fresh eucalyptus, coffee provisions, and folded linens',
     ctaLabel: 'Discuss Airbnb Support',
     whatsappKey: 'airbnb',
@@ -148,7 +155,7 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
     description:
       'Reliable business and corporate sourcing requirements—executive pantry restocks, meeting refreshments, office consumables, and coordinated workplace supply runs.',
     scopeNote: 'Pantry hospitality · Office consumables · Team supplies',
-    image: '/src/assets/images/service_corporate_pantry_1796378481386.jpg',
+    image: serviceCorporatePantry,
     imageAlt: 'Executive office pantry counter with walnut cabinetry, espresso service, and fresh refreshments',
     ctaLabel: 'Discuss Corporate',
     whatsappKey: 'corporate',
@@ -161,7 +168,7 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
     description:
       'Dedicated shopping and sourcing for event preparation—private dinners, celebrations, and hosted gatherings where beverages, dry goods, tableware, and provisions need to come together smoothly.',
     scopeNote: 'Host provisions · Beverages & dry goods · Occasion prep',
-    image: '/src/assets/images/service_events_gathering_1796378482038.jpg',
+    image: serviceEventsGathering,
     imageAlt: 'Warm late-afternoon dining table prepared with ceramic dinnerware, botanicals, and grazing platters',
     ctaLabel: 'Discuss Events',
     whatsappKey: 'events',

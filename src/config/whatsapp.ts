@@ -15,7 +15,8 @@ export type WhatsAppEntryKey =
   | 'events'
   | 'easy'
   | 'extra'
-  | 'everything';
+  | 'everything'
+  | 'usaShopping';
 
 export interface WhatsAppConfig {
   businessPhoneNumber: string | null;
@@ -70,6 +71,11 @@ export const WHATSAPP_MESSAGES: Record<WhatsAppEntryKey, { title: string; messag
     title: 'Source&Stock Everything',
     message:
       "Hello Source&Stock! I'm interested in your Everything service level—I'd love to hand over my list and have you handle the sourcing.",
+  },
+  usaShopping: {
+    title: 'USA Shopping Campaign',
+    message:
+      "Hello Source&Stock! I'd like to enquire about your USA Shopping campaign (Dec 21, 2026 – Jan 2, 2027). I have items I'd like help sourcing from the US.",
   },
 };
 

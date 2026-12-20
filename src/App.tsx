@@ -16,8 +16,10 @@ import { CampaignFlyersSection } from './components/CampaignFlyersSection';
 import { TrustSection } from './components/TrustSection';
 import { TestimonialsSection } from './components/TestimonialsSection';
 import { ServiceLevelsSection } from './components/ServiceLevelsSection';
+import { USACampaignSection } from './components/USACampaignSection';
 import { FinalConversionSection } from './components/FinalConversionSection';
 import { Footer } from './components/Footer';
+import { CampaignModal } from './components/CampaignModal';
 import { LegalModal, type LegalDocumentType } from './components/LegalModal';
 
 const INTRO_SESSION_KEY = 'source_and_stock_intro_seen';
@@ -69,10 +71,13 @@ export default function App() {
           <TrustSection />
           <TestimonialsSection />
           <ServiceLevelsSection />
+          <USACampaignSection />
           <FinalConversionSection />
         </main>
 
         <Footer onOpenLegal={setActiveLegalDoc} />
+
+        <CampaignModal enabled={introComplete} />
 
         <LegalModal
           documentType={activeLegalDoc}
