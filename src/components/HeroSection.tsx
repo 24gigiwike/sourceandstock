@@ -1,7 +1,6 @@
 import { ArrowDownRight } from 'lucide-react';
 import { motion } from 'motion/react';
 import { BRAND_ASSETS } from '../data/siteContent';
-import { EditorialImage } from './EditorialImage';
 import { WhatsAppCTA } from './WhatsAppCTA';
 
 export function HeroSection() {
@@ -63,42 +62,23 @@ export function HeroSection() {
             transition={{ duration: 0.65, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
             className="lg:col-span-6"
           >
-            <EditorialImage
-              src={BRAND_ASSETS.heroImage}
-              alt="Sunlit stone kitchen counter with woven market basket of fresh vegetables, herbs, sourdough bread, and olive oil"
-              aspectClass="aspect-[16/10] lg:aspect-[16/11]"
-              priority
-              caption={`${BRAND_ASSETS.promise} — Groceries, Household, Airbnb, Corporate & Events.`}
-            />
+            <figure className="group">
+              <div className="relative w-full overflow-hidden bg-soft-sage/60 border border-border-grey aspect-square">
+                <img
+                  src={BRAND_ASSETS.heroImage}
+                  alt="Source&Stock — Your Market Errands, Our Service! Shop with Ease, We've Got You Covered."
+                  width={1254}
+                  height={1254}
+                  loading="eager"
+                  decoding="sync"
+                  className="block h-full w-full object-contain"
+                />
+              </div>
+              <figcaption className="mt-2.5 text-xs tracking-wide text-muted-grey">
+                {`${BRAND_ASSETS.promise} — Groceries, Household, Airbnb, Corporate & Events.`}
+              </figcaption>
+            </figure>
           </motion.div>
-        </div>
-
-        {/* Full-Width Editorial Positioning Strip */}
-        <div className="mt-12 md:mt-16 pt-8 border-t border-border-grey grid grid-cols-1 sm:grid-cols-3 gap-6 md:gap-8">
-          <div>
-            <p className="text-xs uppercase tracking-[0.18em] text-muted-grey">
-              Brand Promise
-            </p>
-            <p className="mt-1.5 font-serif text-xl text-evergreen">
-              {BRAND_ASSETS.promise}
-            </p>
-          </div>
-          <div>
-            <p className="text-xs uppercase tracking-[0.18em] text-muted-grey">
-              How We Work
-            </p>
-            <p className="mt-1.5 font-serif text-xl text-charcoal">
-              Reach us via WhatsApp or social media—no carts or forms
-            </p>
-          </div>
-          <div>
-            <p className="text-xs uppercase tracking-[0.18em] text-muted-grey">
-              Guiding Principle
-            </p>
-            <p className="mt-1.5 font-serif text-xl text-charcoal">
-              {BRAND_ASSETS.principle}
-            </p>
-          </div>
         </div>
       </div>
     </section>

@@ -1,4 +1,5 @@
 import type { WhatsAppEntryKey } from './whatsapp';
+import usaShoppingCampaignFlyer from '../assets/images/usa-shopping-campaign-flyer.png';
 
 export interface CampaignConfig {
   id: string;
@@ -6,7 +7,7 @@ export interface CampaignConfig {
   startDate: string;
   /** Inclusive end date in YYYY-MM-DD (evaluated in the user's local timezone). */
   endDate: string;
-  /** Verified remote flyer asset URL (loaded directly without duplicating locally). */
+  /** Bundled verbatim flyer asset imported via Vite for resilient same-origin delivery. */
   imageUrl: string;
   imageAlt: string;
   imageWidth: number;
@@ -29,7 +30,7 @@ export const USA_SHOPPING_CAMPAIGN: CampaignConfig = {
   id: 'usa-shopping-dec-2026',
   startDate: '2026-12-21',
   endDate: '2027-01-02',
-  imageUrl: 'https://media.broadbrand.com.ng/image/IMG_0088.PNG',
+  imageUrl: usaShoppingCampaignFlyer,
   imageAlt:
     'Source&Stock is going to the USA — shopping flyer for beauty supplies, phones and gadgets, and electronics.',
   imageWidth: 1122,

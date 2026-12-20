@@ -23,7 +23,7 @@ export interface WhatsAppConfig {
 }
 
 export const WHATSAPP_CONFIG: WhatsAppConfig = {
-  businessPhoneNumber: null,
+  businessPhoneNumber: '2349045820488',
 };
 
 export const WHATSAPP_MESSAGES: Record<WhatsAppEntryKey, { title: string; message: string }> = {

@@ -1,6 +1,5 @@
 import type { WhatsAppEntryKey } from '../config/whatsapp';
 import sourceStockLogo from '../assets/images/source-and-stock-logo.png';
-import heroEditorialKitchen from '../assets/images/hero_editorial_kitchen_1796378479489.jpg';
 import serviceGroceriesProduce from '../assets/images/service_groceries_produce_1796378480771.jpg';
 import serviceHouseholdEssentials from '../assets/images/service_household_essentials_1796378481728.jpg';
 import serviceAirbnbHospitality from '../assets/images/service_airbnb_hospitality_1796378481624.jpg';
@@ -13,7 +12,7 @@ export const BRAND_ASSETS = {
   tagline: 'Source. Stock. Sorted.',
   promise: 'Your needs. Our sourcing. Sorted.',
   principle: 'Make shopping feel taken care of.',
-  heroImage: heroEditorialKitchen,
+  heroImage: 'https://media.broadbrand.com.ng/image/IMG_8958.JPG.jpeg',
 };
 
 export interface FounderVideoConfig {
