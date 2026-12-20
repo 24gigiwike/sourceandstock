@@ -1,25 +1,14 @@
-import { ArrowUpRight, Instagram, Linkedin, Facebook, MessageCircle } from 'lucide-react';
-import { getAvailableSocialChannels, type SocialPlatformId } from '../config/contact';
+import { useState } from 'react';
+import { ChevronDown, MessageCircle } from 'lucide-react';
+import { getAvailableSocialChannels } from '../config/contact';
 import { getWhatsAppUrl, isWhatsAppConfigured } from '../config/whatsapp';
 import { BRAND_ASSETS, NAVIGATION_ITEMS, SERVICE_CATEGORIES } from '../data/siteContent';
 import { BrandLogo } from './BrandLogo';
+import { SocialLinks } from './SocialLinks';
 import type { LegalDocumentType } from './LegalModal';
 
 interface FooterProps {
   onOpenLegal: (doc: LegalDocumentType) => void;
-}
-
-function SocialChannelIcon({ id }: { id: SocialPlatformId }) {
-  switch (id) {
-    case 'instagram':
-      return <Instagram className="h-4 w-4 shrink-0" aria-hidden="true" />;
-    case 'facebook':
-      return <Facebook className="h-4 w-4 shrink-0" aria-hidden="true" />;
-    case 'linkedin':
-      return <Linkedin className="h-4 w-4 shrink-0" aria-hidden="true" />;
-    default:
-      return <ArrowUpRight className="h-4 w-4 shrink-0" aria-hidden="true" />;
-  }
 }
 
 export function Footer({ onOpenLegal }: FooterProps) {
@@ -27,6 +16,11 @@ export function Footer({ onOpenLegal }: FooterProps) {
   const whatsappUrl = getWhatsAppUrl('general');
   const whatsappReady = isWhatsAppConfigured() && whatsappUrl;
   const availableSocials = getAvailableSocialChannels();
+  const [openCategoryId, setOpenCategoryId] = useState<string | null>(null);
+
+  const toggleCategory = (id: string) => {
+    setOpenCategoryId((prev) => (prev === id ? null : id));
+  };
 
   return (
     <footer className="bg-deep-green text-soft-sage border-t border-warm-ivory/10">
@@ -45,22 +39,54 @@ export function Footer({ onOpenLegal }: FooterProps) {
             </p>
           </div>
 
-          {/* Service Categories */}
+          {/* Service Categories — Compact Expandable Descriptions */}
           <div className="lg:col-span-3">
             <h3 className="font-sans text-xs uppercase tracking-[0.18em] text-warm-gold font-medium">
               Service Categories
             </h3>
-            <ul className="mt-4 space-y-2.5 text-sm">
-              {SERVICE_CATEGORIES.map((category) => (
-                <li key={category.id}>
-                  <a
-                    href="#how-it-works"
-                    className="text-soft-sage/85 hover:text-white transition-colors"
-                  >
-                    {category.name}
-                  </a>
-                </li>
-              ))}
+            <ul className="mt-4 divide-y divide-warm-ivory/10 text-sm">
+              {SERVICE_CATEGORIES.map((category) => {
+                const isOpen = openCategoryId === category.id;
+                const panelId = `footer-service-${category.id}`;
+
+                return (
+                  <li key={category.id} className="py-1 first:pt-0">
+                    <button
+                      type="button"
+                      onClick={() => toggleCategory(category.id)}
+                      aria-expanded={isOpen}
+                      aria-controls={panelId}
+                      className="w-full py-1.5 flex items-center justify-between gap-2 text-left text-soft-sage/90 hover:text-white transition-colors focus-visible:outline-2 focus-visible:outline-warm-gold"
+                    >
+                      <span>{category.name}</span>
+                      <ChevronDown
+                        className={`h-3.5 w-3.5 shrink-0 text-warm-gold/80 transition-transform duration-200 motion-reduce:transition-none ${
+                          isOpen ? 'rotate-180' : ''
+                        }`}
+                        aria-hidden="true"
+                      />
+                    </button>
+
+                    <div
+                      id={panelId}
+                      role="region"
+                      aria-label={`${category.name} summary`}
+                      aria-hidden={!isOpen}
+                      className={`grid transition-[grid-template-rows,opacity] duration-250 motion-reduce:transition-none ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                        isOpen
+                          ? 'grid-rows-[1fr] opacity-100'
+                          : 'grid-rows-[0fr] opacity-0 invisible'
+                      }`}
+                    >
+                      <div className="overflow-hidden">
+                        <p className="pb-2.5 pt-1 text-xs leading-relaxed text-soft-sage/75">
+                          {category.description}
+                        </p>
+                      </div>
+                    </div>
+                  </li>
+                );
+              })}
             </ul>
           </div>
 
@@ -110,7 +136,10 @@ export function Footer({ onOpenLegal }: FooterProps) {
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-2 hover:text-white transition-colors"
                     >
-                      <MessageCircle className="h-4 w-4 text-warm-gold shrink-0" aria-hidden="true" />
+                      <MessageCircle
+                        className="h-4 w-4 text-warm-gold shrink-0"
+                        aria-hidden="true"
+                      />
                       <span>WhatsApp Concierge</span>
                     </a>
                   ) : (
@@ -119,7 +148,10 @@ export function Footer({ onOpenLegal }: FooterProps) {
                       onClick={(event) => event.preventDefault()}
                       className="inline-flex items-center gap-2 text-left hover:text-white transition-colors"
                     >
-                      <MessageCircle className="h-4 w-4 text-warm-gold shrink-0" aria-hidden="true" />
+                      <MessageCircle
+                        className="h-4 w-4 text-warm-gold shrink-0"
+                        aria-hidden="true"
+                      />
                       <span>WhatsApp Concierge</span>
                     </button>
                   )}
@@ -130,23 +162,9 @@ export function Footer({ onOpenLegal }: FooterProps) {
             {availableSocials.length > 0 && (
               <div>
                 <h4 className="font-sans text-xs uppercase tracking-[0.18em] text-warm-gold font-medium">
-                  Social Channels
+                  Let&apos;s Stay Connected
                 </h4>
-                <ul className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-soft-sage/85">
-                  {availableSocials.map((channel) => (
-                    <li key={channel.id}>
-                      <a
-                        href={channel.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 hover:text-white transition-colors py-1"
-                      >
-                        <SocialChannelIcon id={channel.id} />
-                        <span>{channel.label}</span>
-                      </a>
-                    </li>
-                  ))}
-                </ul>
+                <SocialLinks channels={availableSocials} variant="footer" />
               </div>
             )}
           </div>

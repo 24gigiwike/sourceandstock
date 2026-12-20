@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Play, X } from 'lucide-react';
+import { ChevronDown, Play, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { BRAND_ASSETS, FOUNDER_VIDEO } from '../data/siteContent';
 
@@ -10,6 +10,7 @@ function isEmbedUrl(url: string): boolean {
 export function FounderSection() {
   const [isPlaying, setIsPlaying] = useState(false);
   const [noteOpen, setNoteOpen] = useState(false);
+  const [storyExpanded, setStoryExpanded] = useState(false);
 
   const hasVideo = Boolean(FOUNDER_VIDEO.videoUrl);
 
@@ -48,6 +49,54 @@ export function FounderSection() {
             <p className="max-w-xl text-base md:text-[17px] leading-[1.7] text-charcoal/85">
               {FOUNDER_VIDEO.supportingCopy}
             </p>
+
+            {/* Optional progressive reveal of the founder's note without removing video */}
+            <div className="mt-4">
+              <button
+                type="button"
+                onClick={() => setStoryExpanded((prev) => !prev)}
+                aria-expanded={storyExpanded}
+                aria-controls="founder-story-note"
+                className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.18em] font-medium text-evergreen border-b border-warm-gold/75 pb-1 hover:text-deep-green hover:border-evergreen transition-colors min-h-[40px]"
+              >
+                <span>{storyExpanded ? 'Show less' : 'Read more'}</span>
+                <ChevronDown
+                  className={`h-3.5 w-3.5 transition-transform duration-200 ${
+                    storyExpanded ? 'rotate-180' : ''
+                  }`}
+                  aria-hidden="true"
+                />
+              </button>
+
+              <div
+                id="founder-story-note"
+                role="region"
+                aria-label="Founder note"
+                aria-hidden={!storyExpanded}
+                className={`grid transition-[grid-template-rows,opacity] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none ${
+                  storyExpanded ? 'grid-rows-[1fr] opacity-100 visible' : 'grid-rows-[0fr] opacity-0 invisible'
+                }`}
+              >
+                <div className="overflow-hidden">
+                  <div className="mt-4 max-w-xl border border-border-grey bg-warm-ivory p-5">
+                    <blockquote className="font-serif italic text-lg leading-[1.55] text-evergreen">
+                      {FOUNDER_VIDEO.founderNote}
+                    </blockquote>
+                    <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
+                      <span className="text-xs uppercase tracking-[0.18em] text-warm-gold">
+                        {FOUNDER_VIDEO.founderAttribution}
+                      </span>
+                      <a
+                        href="#story"
+                        className="text-xs font-medium text-evergreen underline underline-offset-4 hover:text-deep-green"
+                      >
+                        Explore our story
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         </motion.div>
 
@@ -81,7 +130,6 @@ export function FounderSection() {
               )
             ) : (
               <>
-                {/* Poster image if supplied, otherwise restrained architectural editorial canvas */}
                 {FOUNDER_VIDEO.posterUrl ? (
                   <img
                     src={FOUNDER_VIDEO.posterUrl}
@@ -91,13 +139,11 @@ export function FounderSection() {
                   />
                 ) : (
                   <div className="absolute inset-0 bg-deep-green flex flex-col justify-between p-6 sm:p-10 md:p-14">
-                    {/* Top Hairline Architectural Frame Header */}
                     <div className="flex items-center justify-between border-b border-warm-ivory/15 pb-4 text-xs uppercase tracking-[0.2em] text-soft-sage/75">
                       <span>{BRAND_ASSETS.brandName}</span>
                       <span className="text-warm-gold">{BRAND_ASSETS.tagline}</span>
                     </div>
 
-                    {/* Centered Restrained Play Control or Personal Founder Note */}
                     <div className="relative flex flex-1 items-center justify-center">
                       <AnimatePresence mode="wait">
                         {!noteOpen ? (
@@ -154,7 +200,6 @@ export function FounderSection() {
                       </AnimatePresence>
                     </div>
 
-                    {/* Bottom Hairline Footer */}
                     <div className="flex items-center justify-between border-t border-warm-ivory/15 pt-4 text-xs tracking-wide text-soft-sage/70">
                       <span>{BRAND_ASSETS.promise}</span>
                       <span>Personal Sourcing &amp; Coordination</span>
@@ -162,7 +207,6 @@ export function FounderSection() {
                   </div>
                 )}
 
-                {/* Play overlay button when a custom poster image is supplied */}
                 {FOUNDER_VIDEO.posterUrl && (
                   <button
                     type="button"

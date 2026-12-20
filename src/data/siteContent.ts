@@ -182,7 +182,7 @@ export const HOW_IT_WORKS_STAGES: ProcessStage[] = [
     description:
       "Reach out through WhatsApp or any of our social media channels. Tell us what you need, and we'll take it from there.",
     detail:
-      'Choose the channel that works best for you and share your list, preferences, or context.',
+      'Connect via WhatsApp, Instagram, Facebook, or your preferred channel and share your list, preferences, or context.',
   },
   {
     step: '02',
@@ -245,7 +245,7 @@ export const TRUST_PRINCIPLES: TrustPrinciple[] = [
     index: '06',
     title: 'Attentive Customer Support',
     description:
-      'A responsive human team stays reachable across WhatsApp and our social channels whenever you have questions, adjustments, or follow-up requests.',
+      'A responsive human team stays reachable across WhatsApp, Instagram, Facebook, and our other available channels whenever you have questions, adjustments, or follow-up requests.',
   },
 ];
 

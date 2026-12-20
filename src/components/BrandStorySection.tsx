@@ -1,7 +1,12 @@
+import { useState } from 'react';
+import { ChevronDown } from 'lucide-react';
 import { motion } from 'motion/react';
 import { BRAND_STORY } from '../data/siteContent';
 
 export function BrandStorySection() {
+  const [expanded, setExpanded] = useState(false);
+  const [firstParagraph, ...additionalParagraphs] = BRAND_STORY.paragraphs;
+
   return (
     <section id="story" className="bg-white py-20 md:py-28 border-b border-border-grey">
       <div className="mx-auto max-w-7xl px-6 md:px-10">
@@ -22,19 +27,48 @@ export function BrandStorySection() {
               {BRAND_STORY.headline}
             </h2>
 
-            <div className="mt-8 space-y-5 max-w-2xl text-base md:text-[17px] leading-[1.75] text-charcoal/85">
-              {BRAND_STORY.paragraphs.map((paragraph, index) => (
-                <p
-                  key={index}
-                  className={
-                    index === 0
-                      ? 'first-letter:font-serif first-letter:text-5xl first-letter:font-medium first-letter:text-evergreen first-letter:float-left first-letter:mr-3 first-letter:leading-[0.88] first-letter:mt-1'
-                      : ''
-                  }
-                >
-                  {paragraph}
-                </p>
-              ))}
+            <div className="mt-8 max-w-2xl text-base md:text-[17px] leading-[1.75] text-charcoal/85">
+              <p className="first-letter:font-serif first-letter:text-5xl first-letter:font-medium first-letter:text-evergreen first-letter:float-left first-letter:mr-3 first-letter:leading-[0.88] first-letter:mt-1">
+                {firstParagraph}
+              </p>
+
+              {additionalParagraphs.length > 0 && (
+                <>
+                  <div
+                    id="brand-story-details"
+                    role="region"
+                    aria-label="More about our story"
+                    aria-hidden={!expanded}
+                    className={`grid transition-[grid-template-rows,opacity] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none ${
+                      expanded ? 'grid-rows-[1fr] opacity-100 visible' : 'grid-rows-[0fr] opacity-0 invisible'
+                    }`}
+                  >
+                    <div className="overflow-hidden">
+                      <div className="pt-5 space-y-5">
+                        {additionalParagraphs.map((paragraph, index) => (
+                          <p key={index}>{paragraph}</p>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={() => setExpanded((prev) => !prev)}
+                    aria-expanded={expanded}
+                    aria-controls="brand-story-details"
+                    className="mt-5 inline-flex items-center gap-2 text-xs uppercase tracking-[0.18em] font-medium text-evergreen border-b border-warm-gold/75 pb-1 hover:text-deep-green hover:border-evergreen transition-colors min-h-[40px]"
+                  >
+                    <span>{expanded ? 'Show less' : 'Read more'}</span>
+                    <ChevronDown
+                      className={`h-3.5 w-3.5 transition-transform duration-200 ${
+                        expanded ? 'rotate-180' : ''
+                      }`}
+                      aria-hidden="true"
+                    />
+                  </button>
+                </>
+              )}
             </div>
           </motion.div>
 

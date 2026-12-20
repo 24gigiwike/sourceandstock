@@ -20,8 +20,16 @@ export interface SocialChannelConfig {
 }
 
 export const SOCIAL_CHANNELS: SocialChannelConfig[] = [
-  { id: 'instagram', label: 'Instagram', url: null },
-  { id: 'facebook', label: 'Facebook', url: null },
+  {
+    id: 'instagram',
+    label: 'Instagram',
+    url: 'https://www.instagram.com/sourcenstock?dmpr=MW4xZnp1cDVhbDRsMg%3D%3D&utm_source=qr',
+  },
+  {
+    id: 'facebook',
+    label: 'Facebook',
+    url: 'https://www.facebook.com/share/1HZBJ2ijyc/?mibextid=wwXIfr',
+  },
   { id: 'linkedin', label: 'LinkedIn', url: null },
   { id: 'x', label: 'X', url: null },
   { id: 'tiktok', label: 'TikTok', url: null },

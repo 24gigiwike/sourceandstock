@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { ChevronDown } from 'lucide-react';
 import { useReducedMotion } from 'motion/react';
 import { TRUST_PRINCIPLES } from '../data/siteContent';
 
@@ -10,6 +11,15 @@ interface CardTheme {
   accent: string;
   nodeBg: string;
 }
+
+const MOBILE_STANDARD_SUMMARIES: Record<string, string> = {
+  '01': 'Clear updates from your list through delivery.',
+  '02': 'Your preferences noted before we shop.',
+  '03': 'Costs confirmed upfront before fulfillment.',
+  '04': 'Checked systematically across every category.',
+  '05': 'Drop-off arranged around your schedule.',
+  '06': 'Human support across WhatsApp and socials.',
+};
 
 const MOBILE_CARD_THEMES: CardTheme[] = [
   {
@@ -71,15 +81,8 @@ const MOBILE_CARD_THEMES: CardTheme[] = [
 function HandDrawnDoodle({ index, color }: { index: string; color: string }) {
   switch (index) {
     case '01':
-      // Delicate curved dialogue arcs + four-point editorial star
       return (
-        <svg
-          width="36"
-          height="28"
-          viewBox="0 0 36 28"
-          fill="none"
-          aria-hidden="true"
-        >
+        <svg width="36" height="28" viewBox="0 0 36 28" fill="none" aria-hidden="true">
           <path
             d="M4 18C6.5 11.5 12.5 8 19.5 8.5C22.5 8.7 25 9.8 27 11.5"
             stroke={color}
@@ -102,15 +105,8 @@ function HandDrawnDoodle({ index, color }: { index: string; color: string }) {
         </svg>
       );
     case '02':
-      // Organic botanical stem + sparkle tick
       return (
-        <svg
-          width="36"
-          height="28"
-          viewBox="0 0 36 28"
-          fill="none"
-          aria-hidden="true"
-        >
+        <svg width="36" height="28" viewBox="0 0 36 28" fill="none" aria-hidden="true">
           <path
             d="M7 23C10.5 14 17.5 8.5 27.5 6.5C25.5 15.5 19.5 21.5 9.5 22.5"
             stroke={color}
@@ -133,15 +129,8 @@ function HandDrawnDoodle({ index, color }: { index: string; color: string }) {
         </svg>
       );
     case '03':
-      // Open hand-drawn circle + confident checkmark
       return (
-        <svg
-          width="36"
-          height="28"
-          viewBox="0 0 36 28"
-          fill="none"
-          aria-hidden="true"
-        >
+        <svg width="36" height="28" viewBox="0 0 36 28" fill="none" aria-hidden="true">
           <path
             d="M26.5 9.5C24.5 5.8 20.4 4 16 4.5C10.2 5.2 6.5 10.2 7.2 15.8C7.9 21.2 12.8 24.6 18.4 23.8C23.4 23.1 26.8 19.4 27.5 14.8"
             stroke={color}
@@ -158,15 +147,8 @@ function HandDrawnDoodle({ index, color }: { index: string; color: string }) {
         </svg>
       );
     case '04':
-      // Three hand-drawn list strokes + editorial star
       return (
-        <svg
-          width="36"
-          height="28"
-          viewBox="0 0 36 28"
-          fill="none"
-          aria-hidden="true"
-        >
+        <svg width="36" height="28" viewBox="0 0 36 28" fill="none" aria-hidden="true">
           <path
             d="M6 8.5H21.5M6 14.5H25M6 20.5H18.5"
             stroke={color}
@@ -182,15 +164,8 @@ function HandDrawnDoodle({ index, color }: { index: string; color: string }) {
         </svg>
       );
     case '05':
-      // Flowing hand-drawn directional journey arc + arrow tip
       return (
-        <svg
-          width="36"
-          height="28"
-          viewBox="0 0 36 28"
-          fill="none"
-          aria-hidden="true"
-        >
+        <svg width="36" height="28" viewBox="0 0 36 28" fill="none" aria-hidden="true">
           <path
             d="M4.5 19.5C9.5 10 19 8.5 29.5 13.5"
             stroke={color}
@@ -214,15 +189,8 @@ function HandDrawnDoodle({ index, color }: { index: string; color: string }) {
         </svg>
       );
     default:
-      // 06 — Warm radiating star + subtle curved underline
       return (
-        <svg
-          width="36"
-          height="28"
-          viewBox="0 0 36 28"
-          fill="none"
-          aria-hidden="true"
-        >
+        <svg width="36" height="28" viewBox="0 0 36 28" fill="none" aria-hidden="true">
           <path
             d="M18 3.5L20 10.2L26.8 12.2L20 14.2L18 21L16 14.2L9.2 12.2L16 10.2L18 3.5Z"
             stroke={color}
@@ -245,6 +213,7 @@ export function MobileTrustJourney() {
   const trackRef = useRef<HTMLDivElement>(null);
   const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
   const [activeIndex, setActiveIndex] = useState(0);
+  const [expandedCards, setExpandedCards] = useState<Record<string, boolean>>({});
 
   useEffect(() => {
     const track = trackRef.current;
@@ -285,6 +254,10 @@ export function MobileTrustJourney() {
     });
   };
 
+  const toggleCard = (index: string) => {
+    setExpandedCards((prev) => ({ ...prev, [index]: !prev[index] }));
+  };
+
   return (
     <div className="md:hidden">
       {/* Mobile Header on Deep Evergreen Canvas */}
@@ -303,20 +276,14 @@ export function MobileTrustJourney() {
         </h2>
 
         <p className="mt-3 text-sm leading-[1.65] text-soft-sage/85">
-          Handing your shopping list to someone else requires confidence. Our approach is
-          built on clear communication, upfront confirmation, and careful coordination.
+          Handing your shopping list to someone else requires confidence. Tap any card to
+          read more.
         </p>
 
         {/* Subtle Swipe Cue */}
-        <div className="mt-5 flex items-center gap-2 text-xs tracking-[0.14em] uppercase text-warm-gold/95">
+        <div className="mt-4 flex items-center gap-2 text-xs tracking-[0.14em] uppercase text-warm-gold/95">
           <span>Swipe across</span>
-          <svg
-            width="28"
-            height="12"
-            viewBox="0 0 28 12"
-            fill="none"
-            aria-hidden="true"
-          >
+          <svg width="28" height="12" viewBox="0 0 28 12" fill="none" aria-hidden="true">
             <path
               d="M1 6H25.5M21.5 2L26 6L21.5 10"
               stroke="currentColor"
@@ -335,10 +302,13 @@ export function MobileTrustJourney() {
         aria-label="Source&Stock service standards"
         className="mt-5 flex overflow-x-auto snap-x snap-mandatory scroll-pl-6 pl-6 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
-        <div className="flex gap-4 pr-6">
+        <div className="flex gap-4 pr-6 items-start">
           {TRUST_PRINCIPLES.map((principle, idx) => {
             const theme = MOBILE_CARD_THEMES[idx % MOBILE_CARD_THEMES.length];
             const hasNext = idx < TRUST_PRINCIPLES.length - 1;
+            const isOpen = Boolean(expandedCards[principle.index]);
+            const summary = MOBILE_STANDARD_SUMMARIES[principle.index] ?? principle.description;
+            const panelId = `mobile-standard-detail-${principle.index}`;
 
             return (
               <div
@@ -357,10 +327,7 @@ export function MobileTrustJourney() {
                   </span>
 
                   {hasNext && (
-                    <div
-                      aria-hidden="true"
-                      className="flex-1 flex items-center pl-2 -mr-4"
-                    >
+                    <div aria-hidden="true" className="flex-1 flex items-center pl-2 -mr-4">
                       <span className="h-px w-full bg-warm-gold/55" />
                       <svg
                         width="10"
@@ -381,9 +348,9 @@ export function MobileTrustJourney() {
                   )}
                 </div>
 
-                {/* Colored Standard Card */}
+                {/* Compact Expandable Standard Card */}
                 <article
-                  className={`flex-1 flex flex-col justify-between border p-5 min-h-[220px] ${theme.surface} ${theme.border}`}
+                  className={`flex flex-col justify-between border p-5 ${theme.surface} ${theme.border}`}
                 >
                   <div>
                     <div className="flex items-start justify-between gap-3">
@@ -402,31 +369,51 @@ export function MobileTrustJourney() {
                       {principle.title}
                     </h3>
 
-                    <p className={`mt-3 text-sm leading-[1.65] ${theme.body}`}>
-                      {principle.description}
+                    <p className={`mt-2.5 text-sm leading-[1.6] ${theme.body}`}>
+                      {summary}
                     </p>
+
+                    <div
+                      id={panelId}
+                      role="region"
+                      aria-label={`${principle.title} full explanation`}
+                      aria-hidden={!isOpen}
+                      className={`grid transition-[grid-template-rows,opacity] duration-300 motion-reduce:transition-none ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                        isOpen
+                          ? 'grid-rows-[1fr] opacity-100'
+                          : 'grid-rows-[0fr] opacity-0 invisible'
+                      }`}
+                    >
+                      <div className="overflow-hidden">
+                        <p className={`pt-3 mt-3 border-t border-black/10 text-sm leading-[1.65] ${theme.body}`}>
+                          {principle.description}
+                        </p>
+                      </div>
+                    </div>
                   </div>
 
-                  {/* Hand-drawn subtle footer stroke */}
-                  <div className="mt-5 pt-3 border-t border-black/8 flex items-center justify-between">
-                    <span className="text-[11px] uppercase tracking-[0.16em] text-charcoal/60 tabular-nums">
-                      {hasNext ? `Next · 0${idx + 2}` : '06 · Complete'}
-                    </span>
-                    <svg
-                      width="24"
-                      height="8"
-                      viewBox="0 0 24 8"
-                      fill="none"
-                      aria-hidden="true"
+                  {/* Read More / Show Less Control & Step Footer */}
+                  <div className="mt-4 pt-3 border-t border-black/8 flex items-center justify-between gap-2">
+                    <button
+                      type="button"
+                      onClick={() => toggleCard(principle.index)}
+                      aria-expanded={isOpen}
+                      aria-controls={panelId}
+                      className="inline-flex items-center gap-1.5 text-xs uppercase tracking-[0.14em] font-medium min-h-[38px] focus-visible:outline-2 focus-visible:outline-warm-gold"
+                      style={{ color: theme.accent }}
                     >
-                      <path
-                        d="M1 5.5C7 2.5 16 2.5 23 5"
-                        stroke={theme.accent}
-                        strokeWidth="1.2"
-                        strokeLinecap="round"
-                        opacity="0.7"
+                      <span>{isOpen ? 'Show less' : 'Read more'}</span>
+                      <ChevronDown
+                        className={`h-3.5 w-3.5 transition-transform duration-200 motion-reduce:transition-none ${
+                          isOpen ? 'rotate-180' : ''
+                        }`}
+                        aria-hidden="true"
                       />
-                    </svg>
+                    </button>
+
+                    <span className="text-[11px] uppercase tracking-[0.16em] text-charcoal/60 tabular-nums">
+                      {hasNext ? `Next · 0${idx + 2}` : '06 · End'}
+                    </span>
                   </div>
                 </article>
               </div>

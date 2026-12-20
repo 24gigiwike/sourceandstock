@@ -1,6 +1,7 @@
 import { ArrowUpRight } from 'lucide-react';
 import { motion } from 'motion/react';
 import { getAvailableSocialChannels } from '../config/contact';
+import { SocialLinks } from './SocialLinks';
 import { WhatsAppCTA } from './WhatsAppCTA';
 
 export function FinalConversionSection() {
@@ -24,9 +25,8 @@ export function FinalConversionSection() {
           </h2>
 
           <p className="mt-5 text-base md:text-lg leading-[1.7] text-soft-sage/90 max-w-2xl mx-auto">
-            Whether you prefer WhatsApp or connecting through social media, we&apos;re easy
-            to reach. Choose the channel that works best for you and let&apos;s get things
-            sorted.
+            Whether you prefer WhatsApp, Instagram, or Facebook, we&apos;re easy to reach.
+            Choose the channel that works best for you and let&apos;s get things sorted.
           </p>
 
           <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-5">
@@ -46,22 +46,17 @@ export function FinalConversionSection() {
           </div>
 
           {socialChannels.length > 0 && (
-            <div className="mt-10 pt-8 border-t border-warm-ivory/15 flex flex-wrap items-center justify-center gap-6 text-sm text-soft-sage">
-              <span className="text-xs uppercase tracking-[0.18em] text-warm-gold">
-                Also reachable on
-              </span>
-              {socialChannels.map((channel) => (
-                <a
-                  key={channel.id}
-                  href={channel.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-warm-ivory hover:text-warm-gold transition-colors underline underline-offset-4"
-                >
-                  <span>{channel.label}</span>
-                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                </a>
-              ))}
+            <div className="mt-14 pt-10 border-t border-warm-ivory/15">
+              <h3 className="font-serif text-2xl sm:text-3xl font-medium text-white">
+                Let&apos;s stay connected.
+              </h3>
+              <p className="mt-2.5 text-sm sm:text-base text-soft-sage/85 max-w-md mx-auto">
+                Follow Source&amp;Stock for updates, shopping inspiration and more.
+              </p>
+
+              <div className="mt-6">
+                <SocialLinks channels={socialChannels} variant="contact" />
+              </div>
             </div>
           )}
         </motion.div>

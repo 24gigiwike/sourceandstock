@@ -1,3 +1,5 @@
+import { useState } from 'react';
+import { ChevronDown, Minus, Plus } from 'lucide-react';
 import { motion } from 'motion/react';
 import { BRAND_IDENTITY_CONTENT, type SourceCoreValue } from '../data/siteContent';
 
@@ -10,6 +12,7 @@ interface ValueVisualStyle {
   bodyColor: string;
   dividerColor: string;
   accentStroke: string;
+  toggleColor: string;
   layoutVariant: 'horizontal-split' | 'monogram-top' | 'ruled-split';
 }
 
@@ -23,6 +26,7 @@ const VALUE_VISUAL_STYLES: Record<SourceCoreValue['letter'], ValueVisualStyle> =
     bodyColor: 'text-warm-ivory/90',
     dividerColor: 'border-warm-ivory/15',
     accentStroke: '#C69A3D',
+    toggleColor: 'text-warm-gold border-warm-gold/40',
     layoutVariant: 'horizontal-split',
   },
   O: {
@@ -34,6 +38,7 @@ const VALUE_VISUAL_STYLES: Record<SourceCoreValue['letter'], ValueVisualStyle> =
     bodyColor: 'text-charcoal/85',
     dividerColor: 'border-evergreen/15',
     accentStroke: '#064735',
+    toggleColor: 'text-evergreen border-evergreen/25',
     layoutVariant: 'monogram-top',
   },
   U: {
@@ -45,6 +50,7 @@ const VALUE_VISUAL_STYLES: Record<SourceCoreValue['letter'], ValueVisualStyle> =
     bodyColor: 'text-charcoal/85',
     dividerColor: 'border-border-grey',
     accentStroke: '#C69A3D',
+    toggleColor: 'text-evergreen border-evergreen/25',
     layoutVariant: 'ruled-split',
   },
   R: {
@@ -56,6 +62,7 @@ const VALUE_VISUAL_STYLES: Record<SourceCoreValue['letter'], ValueVisualStyle> =
     bodyColor: 'text-charcoal/85',
     dividerColor: 'border-[#5B5175]/15',
     accentStroke: '#5B5175',
+    toggleColor: 'text-[#4E4566] border-[#5B5175]/30',
     layoutVariant: 'horizontal-split',
   },
   C: {
@@ -67,6 +74,7 @@ const VALUE_VISUAL_STYLES: Record<SourceCoreValue['letter'], ValueVisualStyle> =
     bodyColor: 'text-charcoal/85',
     dividerColor: 'border-[#9A5138]/18',
     accentStroke: '#9A5138',
+    toggleColor: 'text-[#8E4932] border-[#9A5138]/30',
     layoutVariant: 'monogram-top',
   },
   E: {
@@ -78,6 +86,7 @@ const VALUE_VISUAL_STYLES: Record<SourceCoreValue['letter'], ValueVisualStyle> =
     bodyColor: 'text-charcoal/85',
     dividerColor: 'border-[#8C661A]/20',
     accentStroke: '#8C661A',
+    toggleColor: 'text-[#6E4F12] border-[#8C661A]/35',
     layoutVariant: 'ruled-split',
   },
 };
@@ -191,6 +200,26 @@ export function BrandIdentitySection() {
   const { brandTitle, brandTagline, mission, vision, valuesHeading, values } =
     BRAND_IDENTITY_CONTENT;
 
+  const [missionExpanded, setMissionExpanded] = useState(false);
+  const [visionExpanded, setVisionExpanded] = useState(false);
+  const [openValues, setOpenValues] = useState<Record<string, boolean>>({});
+
+  // Verbatim split of the approved Mission statement (first sentence preview + second sentence revealed)
+  const missionSplitIndex = mission.body.indexOf('. ');
+  const missionPreview =
+    missionSplitIndex >= 0 ? mission.body.slice(0, missionSplitIndex + 1) : mission.body;
+  const missionRemainder =
+    missionSplitIndex >= 0 ? mission.body.slice(missionSplitIndex + 2) : '';
+
+  // Verbatim preview phrase for Vision (full approved sentence shown verbatim when expanded)
+  const visionSplitIndex = vision.body.indexOf(', ');
+  const visionPreview =
+    visionSplitIndex >= 0 ? `${vision.body.slice(0, visionSplitIndex)}…` : vision.body;
+
+  const toggleValue = (letter: string) => {
+    setOpenValues((prev) => ({ ...prev, [letter]: !prev[letter] }));
+  };
+
   return (
     <section
       id="brand-identity"
@@ -225,7 +254,7 @@ export function BrandIdentitySection() {
           </p>
         </motion.div>
 
-        {/* 2. Contrasting Mission & Vision Panels */}
+        {/* 2. Contrasting Mission & Vision Panels with Progressive Disclosure */}
         <div className="mt-14 md:mt-16 grid grid-cols-1 md:grid-cols-2 items-stretch border border-border-grey">
           {/* OUR MISSION — Deep Evergreen Panel */}
           <motion.article
@@ -247,9 +276,43 @@ export function BrandIdentitySection() {
                 {mission.heading}
               </h3>
 
-              <p className="mt-5 max-w-lg text-base md:text-[17px] leading-[1.8] text-warm-ivory/90">
-                {mission.body}
-              </p>
+              <div className="mt-5 max-w-lg text-base md:text-[17px] leading-[1.8] text-warm-ivory/90">
+                <p>{missionPreview}</p>
+
+                {missionRemainder && (
+                  <div
+                    id="mission-full-statement"
+                    role="region"
+                    aria-label="Complete mission statement"
+                    aria-hidden={!missionExpanded}
+                    className={`grid transition-[grid-template-rows,opacity] duration-300 motion-reduce:transition-none ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                      missionExpanded
+                        ? 'grid-rows-[1fr] opacity-100'
+                        : 'grid-rows-[0fr] opacity-0 invisible'
+                    }`}
+                  >
+                    <div className="overflow-hidden">
+                      <p className="pt-4">{missionRemainder}</p>
+                    </div>
+                  </div>
+                )}
+              </div>
+
+              <button
+                type="button"
+                onClick={() => setMissionExpanded((prev) => !prev)}
+                aria-expanded={missionExpanded}
+                aria-controls="mission-full-statement"
+                className="mt-6 inline-flex items-center gap-2 text-xs uppercase tracking-[0.18em] font-medium text-warm-gold border-b border-warm-gold/60 pb-1 hover:text-white hover:border-white transition-colors min-h-[40px] focus-visible:outline-2 focus-visible:outline-warm-gold"
+              >
+                <span>{missionExpanded ? 'Show less' : 'Read more'}</span>
+                <ChevronDown
+                  className={`h-3.5 w-3.5 transition-transform duration-200 motion-reduce:transition-none ${
+                    missionExpanded ? 'rotate-180' : ''
+                  }`}
+                  aria-hidden="true"
+                />
+              </button>
             </div>
 
             <div className="mt-10 pt-5 border-t border-warm-ivory/15 flex items-center justify-between">
@@ -286,9 +349,43 @@ export function BrandIdentitySection() {
                 {vision.heading}
               </h3>
 
-              <p className="mt-5 max-w-lg text-base md:text-[17px] leading-[1.8] text-charcoal/85">
-                {vision.body}
-              </p>
+              <div className="mt-5 max-w-lg text-base md:text-[17px] leading-[1.8] text-charcoal/85">
+                {!visionExpanded ? (
+                  <p>{visionPreview}</p>
+                ) : null}
+
+                <div
+                  id="vision-full-statement"
+                  role="region"
+                  aria-label="Complete vision statement"
+                  aria-hidden={!visionExpanded}
+                  className={`grid transition-[grid-template-rows,opacity] duration-300 motion-reduce:transition-none ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                    visionExpanded
+                      ? 'grid-rows-[1fr] opacity-100'
+                      : 'grid-rows-[0fr] opacity-0 invisible'
+                  }`}
+                >
+                  <div className="overflow-hidden">
+                    <p>{vision.body}</p>
+                  </div>
+                </div>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => setVisionExpanded((prev) => !prev)}
+                aria-expanded={visionExpanded}
+                aria-controls="vision-full-statement"
+                className="mt-6 inline-flex items-center gap-2 text-xs uppercase tracking-[0.18em] font-medium text-evergreen border-b border-warm-gold/75 pb-1 hover:text-deep-green hover:border-evergreen transition-colors min-h-[40px] focus-visible:outline-2 focus-visible:outline-warm-gold"
+              >
+                <span>{visionExpanded ? 'Show less' : 'Read more'}</span>
+                <ChevronDown
+                  className={`h-3.5 w-3.5 transition-transform duration-200 motion-reduce:transition-none ${
+                    visionExpanded ? 'rotate-180' : ''
+                  }`}
+                  aria-hidden="true"
+                />
+              </button>
             </div>
 
             <div className="mt-10 pt-5 border-t border-border-grey flex items-center justify-between">
@@ -306,7 +403,7 @@ export function BrandIdentitySection() {
           </motion.article>
         </div>
 
-        {/* 3. Core Values — SOURCE */}
+        {/* 3. Core Values — SOURCE (Interactive Progressive Disclosure) */}
         <div className="mt-20 md:mt-24">
           {/* Header with Subtle S·O·U·R·C·E Acrostic Index */}
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-10 border-b border-border-grey">
@@ -314,6 +411,9 @@ export function BrandIdentitySection() {
               <h3 className="font-serif text-[clamp(1.9rem,3.4vw,3rem)] leading-[1.1] font-medium text-evergreen">
                 {valuesHeading}
               </h3>
+              <p className="mt-2.5 text-sm text-muted-grey">
+                Select any value to read its full meaning.
+              </p>
             </div>
 
             <div
@@ -334,49 +434,81 @@ export function BrandIdentitySection() {
             </div>
           </div>
 
-          {/* Mobile (<768px): Compact Horizontal Monogram-Left Compositions */}
-          <div className="mt-8 space-y-3.5 md:hidden">
+          {/* Mobile (<768px): Compact Tap-to-Expand Monogram Rows */}
+          <div className="mt-8 space-y-3 md:hidden">
             {values.map((item) => {
               const style = VALUE_VISUAL_STYLES[item.letter];
-              return (
-                <article
-                  key={item.index}
-                  className={`p-5 ${style.surface}`}
-                >
-                  <div className="flex items-start gap-4">
-                    {/* Prominent Initial + Index Column */}
-                    <div
-                      className={`w-14 shrink-0 flex flex-col items-start justify-between pr-3 border-r ${style.dividerColor}`}
-                    >
-                      <span
-                        className={`font-serif text-[2.75rem] leading-[0.9] font-medium ${style.letterColor}`}
-                      >
-                        {item.letter}
-                      </span>
-                      <span
-                        className={`mt-2.5 font-serif text-xs tracking-[0.18em] tabular-nums ${style.indexColor}`}
-                      >
-                        {item.index}
-                      </span>
-                    </div>
+              const isOpen = Boolean(openValues[item.letter]);
+              const panelId = `source-value-mobile-${item.letter}`;
 
-                    {/* Title, Accent & Exact Description */}
-                    <div className="min-w-0 flex-1">
-                      <div className="flex items-center justify-between gap-2">
+              return (
+                <article key={item.index} className={style.surface}>
+                  <button
+                    type="button"
+                    onClick={() => toggleValue(item.letter)}
+                    aria-expanded={isOpen}
+                    aria-controls={panelId}
+                    className="w-full p-5 text-left focus-visible:outline-2 focus-visible:outline-warm-gold focus-visible:outline-offset-[-2px]"
+                  >
+                    <div className="flex items-center gap-4">
+                      <div
+                        className={`w-14 shrink-0 flex flex-col items-start pr-3 border-r ${style.dividerColor}`}
+                      >
+                        <span
+                          className={`font-serif text-[2.5rem] leading-[0.9] font-medium ${style.letterColor}`}
+                        >
+                          {item.letter}
+                        </span>
+                        <span
+                          className={`mt-1.5 font-serif text-xs tracking-[0.18em] tabular-nums ${style.indexColor}`}
+                        >
+                          {item.index}
+                        </span>
+                      </div>
+
+                      <div className="min-w-0 flex-1 flex items-center justify-between gap-3">
                         <h4
                           className={`font-serif text-[1.45rem] leading-[1.15] font-medium ${style.titleColor}`}
                         >
                           {item.title}
                         </h4>
+
+                        <span
+                          aria-hidden="true"
+                          className={`inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border ${style.toggleColor}`}
+                        >
+                          {isOpen ? (
+                            <Minus className="h-3.5 w-3.5" />
+                          ) : (
+                            <Plus className="h-3.5 w-3.5" />
+                          )}
+                        </span>
                       </div>
-                      <p className={`mt-2 text-sm leading-[1.65] ${style.bodyColor}`}>
-                        {item.description}
-                      </p>
-                      <div className="mt-3">
-                        <ValueEditorialAccent
-                          letter={item.letter}
-                          stroke={style.accentStroke}
-                        />
+                    </div>
+                  </button>
+
+                  <div
+                    id={panelId}
+                    role="region"
+                    aria-label={`${item.title} description`}
+                    aria-hidden={!isOpen}
+                    className={`grid transition-[grid-template-rows,opacity] duration-300 motion-reduce:transition-none ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                      isOpen
+                        ? 'grid-rows-[1fr] opacity-100'
+                        : 'grid-rows-[0fr] opacity-0 invisible'
+                    }`}
+                  >
+                    <div className="overflow-hidden">
+                      <div className={`px-5 pb-5 pt-3 border-t ${style.dividerColor}`}>
+                        <p className={`text-sm leading-[1.65] ${style.bodyColor}`}>
+                          {item.description}
+                        </p>
+                        <div className="mt-3">
+                          <ValueEditorialAccent
+                            letter={item.letter}
+                            stroke={style.accentStroke}
+                          />
+                        </div>
                       </div>
                     </div>
                   </div>
@@ -386,9 +518,11 @@ export function BrandIdentitySection() {
           </div>
 
           {/* Tablet & Desktop (>=768px): Varied 12-Column Editorial Composition */}
-          <div className="mt-10 hidden md:grid md:grid-cols-2 lg:grid-cols-12 gap-6 lg:gap-7">
+          <div className="mt-10 hidden md:grid md:grid-cols-2 lg:grid-cols-12 gap-6 lg:gap-7 items-start">
             {values.map((item, idx) => {
               const style = VALUE_VISUAL_STYLES[item.letter];
+              const isOpen = Boolean(openValues[item.letter]);
+              const panelId = `source-value-desktop-${item.letter}`;
 
               return (
                 <motion.article
@@ -401,76 +535,77 @@ export function BrandIdentitySection() {
                     delay: idx * 0.05,
                     ease: [0.16, 1, 0.3, 1],
                   }}
-                  className={`${style.gridSpan} ${style.surface} p-8 lg:p-10 flex flex-col justify-between`}
+                  className={`${style.gridSpan} ${style.surface}`}
                 >
-                  {style.layoutVariant === 'horizontal-split' && (
-                    <div className="flex flex-col lg:flex-row lg:items-start gap-6 lg:gap-8 h-full justify-between">
-                      <div className="flex lg:flex-col justify-between items-baseline lg:items-start lg:w-24 shrink-0 lg:h-full pb-4 lg:pb-0 border-b lg:border-b-0 border-current/10">
-                        <span
-                          className={`font-serif text-[4.25rem] lg:text-[5.5rem] leading-[0.82] font-medium ${style.letterColor}`}
-                        >
-                          {item.letter}
-                        </span>
-                        <span
-                          className={`font-serif text-sm tracking-[0.2em] tabular-nums lg:mt-8 ${style.indexColor}`}
-                        >
-                          {item.index}
-                        </span>
-                      </div>
+                  <button
+                    type="button"
+                    onClick={() => toggleValue(item.letter)}
+                    aria-expanded={isOpen}
+                    aria-controls={panelId}
+                    className="w-full p-8 lg:p-10 text-left focus-visible:outline-2 focus-visible:outline-warm-gold focus-visible:outline-offset-[-2px] cursor-pointer"
+                  >
+                    {style.layoutVariant === 'horizontal-split' && (
+                      <div className="flex flex-col lg:flex-row lg:items-center gap-6 lg:gap-8">
+                        <div className="flex lg:flex-col justify-between items-baseline lg:items-start lg:w-24 shrink-0 pb-4 lg:pb-0 border-b lg:border-b-0 border-current/10">
+                          <span
+                            className={`font-serif text-[4.25rem] lg:text-[5rem] leading-[0.82] font-medium ${style.letterColor}`}
+                          >
+                            {item.letter}
+                          </span>
+                          <span
+                            className={`font-serif text-sm tracking-[0.2em] tabular-nums lg:mt-4 ${style.indexColor}`}
+                          >
+                            {item.index}
+                          </span>
+                        </div>
 
-                      <div
-                        className={`flex-1 flex flex-col justify-between lg:pl-7 lg:border-l ${style.dividerColor} h-full`}
-                      >
-                        <div>
-                          <div className="flex items-center justify-between gap-4">
+                        <div
+                          className={`flex-1 flex items-center justify-between gap-4 lg:pl-7 lg:border-l ${style.dividerColor}`}
+                        >
+                          <div>
                             <h4
                               className={`font-serif text-2xl lg:text-[1.85rem] leading-[1.15] font-medium ${style.titleColor}`}
                             >
                               {item.title}
                             </h4>
+                            <span
+                              className={`mt-2 inline-block text-xs uppercase tracking-[0.16em] ${style.indexColor}`}
+                            >
+                              {isOpen ? 'Show less' : 'Read more'}
+                            </span>
+                          </div>
+
+                          <div className="flex items-center gap-4 shrink-0">
                             <ValueEditorialAccent
                               letter={item.letter}
                               stroke={style.accentStroke}
                             />
+                            <span
+                              aria-hidden="true"
+                              className={`inline-flex h-9 w-9 items-center justify-center rounded-full border ${style.toggleColor}`}
+                            >
+                              {isOpen ? (
+                                <Minus className="h-4 w-4" />
+                              ) : (
+                                <Plus className="h-4 w-4" />
+                              )}
+                            </span>
                           </div>
-
-                          <p
-                            className={`mt-4 text-[15px] leading-[1.75] max-w-xl ${style.bodyColor}`}
-                          >
-                            {item.description}
-                          </p>
-                        </div>
-
-                        <div
-                          className={`mt-7 pt-4 border-t ${style.dividerColor} flex items-center justify-between`}
-                        >
-                          <span
-                            className={`text-xs uppercase tracking-[0.2em] ${style.indexColor}`}
-                          >
-                            {item.letter} · {item.index}
-                          </span>
-                          <span
-                            className="h-px w-10"
-                            style={{ backgroundColor: style.accentStroke, opacity: 0.55 }}
-                            aria-hidden="true"
-                          />
                         </div>
                       </div>
-                    </div>
-                  )}
+                    )}
 
-                  {style.layoutVariant === 'monogram-top' && (
-                    <div className="flex flex-col justify-between h-full">
+                    {style.layoutVariant === 'monogram-top' && (
                       <div>
                         <div
-                          className={`flex items-start justify-between gap-4 pb-6 border-b ${style.dividerColor}`}
+                          className={`flex items-start justify-between gap-4 pb-5 border-b ${style.dividerColor}`}
                         >
                           <span
-                            className={`font-serif text-[4.25rem] lg:text-[4.85rem] leading-[0.82] font-medium ${style.letterColor}`}
+                            className={`font-serif text-[4rem] lg:text-[4.5rem] leading-[0.82] font-medium ${style.letterColor}`}
                           >
                             {item.letter}
                           </span>
-                          <div className="flex flex-col items-end gap-3">
+                          <div className="flex flex-col items-end gap-2.5">
                             <span
                               className={`font-serif text-sm tracking-[0.2em] tabular-nums ${style.indexColor}`}
                             >
@@ -483,21 +618,35 @@ export function BrandIdentitySection() {
                           </div>
                         </div>
 
-                        <h4
-                          className={`mt-6 font-serif text-2xl lg:text-[1.8rem] leading-[1.15] font-medium ${style.titleColor}`}
-                        >
-                          {item.title}
-                        </h4>
+                        <div className="mt-5 flex items-center justify-between gap-4">
+                          <div>
+                            <h4
+                              className={`font-serif text-2xl lg:text-[1.8rem] leading-[1.15] font-medium ${style.titleColor}`}
+                            >
+                              {item.title}
+                            </h4>
+                            <span
+                              className={`mt-2 inline-block text-xs uppercase tracking-[0.16em] ${style.indexColor}`}
+                            >
+                              {isOpen ? 'Show less' : 'Read more'}
+                            </span>
+                          </div>
 
-                        <p className={`mt-3 text-[15px] leading-[1.75] ${style.bodyColor}`}>
-                          {item.description}
-                        </p>
+                          <span
+                            aria-hidden="true"
+                            className={`inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border ${style.toggleColor}`}
+                          >
+                            {isOpen ? (
+                              <Minus className="h-4 w-4" />
+                            ) : (
+                              <Plus className="h-4 w-4" />
+                            )}
+                          </span>
+                        </div>
                       </div>
-                    </div>
-                  )}
+                    )}
 
-                  {style.layoutVariant === 'ruled-split' && (
-                    <div className="flex flex-col justify-between h-full">
+                    {style.layoutVariant === 'ruled-split' && (
                       <div>
                         <div className="flex items-baseline justify-between gap-4">
                           <span
@@ -511,28 +660,68 @@ export function BrandIdentitySection() {
                           />
                         </div>
 
-                        <div className="mt-5 flex flex-col lg:flex-row lg:items-start gap-4 lg:gap-5">
-                          <span
-                            className={`font-serif text-[4.25rem] lg:text-[4.85rem] leading-[0.82] font-medium shrink-0 ${style.letterColor}`}
-                          >
-                            {item.letter}
-                          </span>
-                          <div className={`pt-4 lg:pt-1 border-t lg:border-t-0 lg:pl-5 lg:border-l ${style.dividerColor}`}>
-                            <h4
-                              className={`font-serif text-2xl lg:text-[1.8rem] leading-[1.15] font-medium ${style.titleColor}`}
+                        <div className="mt-4 flex items-center justify-between gap-4">
+                          <div className="flex items-center gap-5 min-w-0">
+                            <span
+                              className={`font-serif text-[4rem] lg:text-[4.5rem] leading-[0.82] font-medium shrink-0 ${style.letterColor}`}
                             >
-                              {item.title}
-                            </h4>
-                            <p
-                              className={`mt-3 text-[15px] leading-[1.75] ${style.bodyColor}`}
+                              {item.letter}
+                            </span>
+                            <div
+                              className={`pl-5 border-l ${style.dividerColor} min-w-0`}
                             >
-                              {item.description}
-                            </p>
+                              <h4
+                                className={`font-serif text-2xl lg:text-[1.8rem] leading-[1.15] font-medium ${style.titleColor}`}
+                              >
+                                {item.title}
+                              </h4>
+                              <span
+                                className={`mt-2 inline-block text-xs uppercase tracking-[0.16em] ${style.indexColor}`}
+                              >
+                                {isOpen ? 'Show less' : 'Read more'}
+                              </span>
+                            </div>
                           </div>
+
+                          <span
+                            aria-hidden="true"
+                            className={`inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border ${style.toggleColor}`}
+                          >
+                            {isOpen ? (
+                              <Minus className="h-4 w-4" />
+                            ) : (
+                              <Plus className="h-4 w-4" />
+                            )}
+                          </span>
                         </div>
                       </div>
+                    )}
+                  </button>
+
+                  {/* Smoothly Expandable Original Value Description */}
+                  <div
+                    id={panelId}
+                    role="region"
+                    aria-label={`${item.title} description`}
+                    aria-hidden={!isOpen}
+                    className={`grid transition-[grid-template-rows,opacity] duration-300 motion-reduce:transition-none ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                      isOpen
+                        ? 'grid-rows-[1fr] opacity-100'
+                        : 'grid-rows-[0fr] opacity-0 invisible'
+                    }`}
+                  >
+                    <div className="overflow-hidden">
+                      <div
+                        className={`px-8 lg:px-10 pb-8 lg:pb-9 pt-5 border-t ${style.dividerColor}`}
+                      >
+                        <p
+                          className={`text-[15px] leading-[1.75] max-w-xl ${style.bodyColor}`}
+                        >
+                          {item.description}
+                        </p>
+                      </div>
                     </div>
-                  )}
+                  </div>
                 </motion.article>
               );
             })}
