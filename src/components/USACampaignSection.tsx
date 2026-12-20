@@ -1,22 +1,10 @@
-import { useEffect, useState } from 'react';
-import { motion } from 'motion/react';
-import { USA_SHOPPING_CAMPAIGN, isCampaignActive } from '../config/campaign';
+import { USA_SHOPPING_CAMPAIGN } from '../config/campaign';
 import { getAvailableSocialChannels } from '../config/contact';
 import { SocialLinks } from './SocialLinks';
 import { WhatsAppCTA } from './WhatsAppCTA';
 
 export function USACampaignSection() {
   const campaign = USA_SHOPPING_CAMPAIGN;
-  const [imageFailed, setImageFailed] = useState(false);
-
-  useEffect(() => {
-    setImageFailed(false);
-  }, [campaign.imageUrl]);
-
-  if (!isCampaignActive(campaign)) {
-    return null;
-  }
-
   const socialChannels = getAvailableSocialChannels();
 
   return (
@@ -28,13 +16,7 @@ export function USACampaignSection() {
       <div className="mx-auto max-w-7xl px-6 md:px-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
           {/* Editorial Campaign Messaging */}
-          <motion.div
-            initial={{ opacity: 0, y: 14 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 'some' }}
-            transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:col-span-6 order-2 lg:order-1 text-center lg:text-left"
-          >
+          <div className="lg:col-span-6 order-2 lg:order-1 text-center lg:text-left">
             <div className="inline-flex items-center gap-3">
               <span className="h-px w-8 bg-warm-gold/80" aria-hidden="true" />
               <p className="text-xs uppercase tracking-[0.22em] text-warm-gold font-medium">
@@ -76,41 +58,24 @@ export function USACampaignSection() {
                 </div>
               )}
             </div>
-          </motion.div>
+          </div>
 
           {/* Prominent Uncropped Original Flyer */}
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 'some' }}
-            transition={{ duration: 0.55, delay: 0.06, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:col-span-6 order-1 lg:order-2 flex justify-center lg:justify-end"
-          >
+          <div className="lg:col-span-6 order-1 lg:order-2 flex justify-center lg:justify-end">
             <div className="w-full max-w-[440px] lg:max-w-[480px] border border-warm-gold/55 bg-warm-ivory p-2.5 sm:p-3.5 shadow-2xl">
-              {!imageFailed ? (
+              <div className="w-full aspect-[1122/1402] bg-warm-ivory">
                 <img
                   src={campaign.imageUrl}
                   alt={campaign.imageAlt}
                   width={campaign.imageWidth}
                   height={campaign.imageHeight}
-                  referrerPolicy="no-referrer"
-                  loading="lazy"
-                  decoding="async"
-                  onError={() => setImageFailed(true)}
-                  className="block w-full h-auto object-contain"
+                  loading="eager"
+                  decoding="sync"
+                  className="block w-full h-full object-contain"
                 />
-              ) : (
-                <div className="flex aspect-[4/5] w-full flex-col items-center justify-center bg-soft-sage/45 p-8 text-center">
-                  <p className="font-serif text-2xl font-medium text-evergreen">
-                    {campaign.modalTitle}
-                  </p>
-                  <p className="mt-2 text-xs uppercase tracking-[0.18em] text-warm-gold">
-                    {campaign.datesLabel}
-                  </p>
-                </div>
-              )}
+              </div>
             </div>
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>

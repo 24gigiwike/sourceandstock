@@ -4,7 +4,7 @@ import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import {
   USA_SHOPPING_CAMPAIGN,
   dismissCampaignPopup,
-  isCampaignActive,
+  isCampaignDevPreviewEnabled,
   isCampaignPopupDismissed,
 } from '../config/campaign';
 import { getAvailableSocialChannels } from '../config/contact';
@@ -22,7 +22,6 @@ const EASE_EDITORIAL: [number, number, number, number] = [0.16, 1, 0.3, 1];
 export function CampaignModal({ enabled }: CampaignModalProps) {
   const prefersReducedMotion = useReducedMotion();
   const [isOpen, setIsOpen] = useState(false);
-  const [imageFailed, setImageFailed] = useState(false);
   const hasTriggeredRef = useRef(false);
   const dialogRef = useRef<HTMLDivElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
@@ -30,31 +29,37 @@ export function CampaignModal({ enabled }: CampaignModalProps) {
 
   const campaign = USA_SHOPPING_CAMPAIGN;
   const socialChannels = getAvailableSocialChannels();
+  const isDevPreview = isCampaignDevPreviewEnabled();
 
   const handleClose = useCallback(() => {
-    dismissCampaignPopup(campaign);
+    if (!isDevPreview) {
+      dismissCampaignPopup(campaign);
+    }
     setIsOpen(false);
-  }, [campaign]);
+  }, [campaign, isDevPreview]);
 
   // Preload flyer while eligible so it appears crisply when the modal opens
   useEffect(() => {
-    if (!isCampaignActive(campaign) || isCampaignPopupDismissed(campaign)) {
+    const eligible = isDevPreview || !isCampaignPopupDismissed(campaign);
+    if (!eligible) {
       return;
     }
+
     const img = new Image();
-    img.referrerPolicy = 'no-referrer';
     img.src = campaign.imageUrl;
-  }, [campaign]);
+  }, [campaign, isDevPreview]);
 
   // Reveal modal ~1 second after splash screen finishes on the first eligible visit
   useEffect(() => {
     if (!enabled || hasTriggeredRef.current) return;
-    if (!isCampaignActive(campaign) || isCampaignPopupDismissed(campaign)) return;
+    const eligible = isDevPreview || !isCampaignPopupDismissed(campaign);
+    if (!eligible) return;
 
     hasTriggeredRef.current = true;
     const timer = window.setTimeout(() => {
-      // Re-check local date and dismissal state right before opening
-      if (isCampaignActive(campaign) && !isCampaignPopupDismissed(campaign)) {
+      // Re-check dismissal state right before opening
+      const stillEligible = isDevPreview || !isCampaignPopupDismissed(campaign);
+      if (stillEligible) {
         previousFocusRef.current =
           document.activeElement instanceof HTMLElement
             ? document.activeElement
@@ -64,7 +69,7 @@ export function CampaignModal({ enabled }: CampaignModalProps) {
     }, POPUP_DELAY_MS);
 
     return () => window.clearTimeout(timer);
-  }, [enabled, campaign]);
+  }, [enabled, campaign, isDevPreview]);
 
   // Lock background scroll, manage focus trap, and support Escape dismissal
   useEffect(() => {
@@ -130,10 +135,6 @@ export function CampaignModal({ enabled }: CampaignModalProps) {
     };
   }, [isOpen, handleClose]);
 
-  if (!isCampaignActive(campaign) && !isOpen) {
-    return null;
-  }
-
   return (
     <AnimatePresence>
       {isOpen && (
@@ -142,7 +143,7 @@ export function CampaignModal({ enabled }: CampaignModalProps) {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: prefersReducedMotion ? 0 : 0.24, ease: EASE_EDITORIAL }}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-deep-green/70 backdrop-blur-xs p-0 sm:p-5"
+          className="fixed inset-0 z-[60] flex items-center justify-center bg-deep-green/70 backdrop-blur-xs p-0 sm:p-5"
           role="dialog"
           aria-modal="true"
           aria-labelledby="usa-campaign-modal-title"
@@ -190,28 +191,17 @@ export function CampaignModal({ enabled }: CampaignModalProps) {
             {/* Scrollable Body: Uncropped Flyer + Supporting Message + CTA */}
             <div className="flex-1 overflow-y-auto overscroll-contain px-5 py-5 sm:px-6 sm:py-6">
               <div className="mx-auto w-full max-w-[420px] bg-white border border-evergreen/15 p-2">
-                {!imageFailed ? (
+                <div className="w-full aspect-[1122/1402] max-h-[56vh] bg-warm-ivory mx-auto">
                   <img
                     src={campaign.imageUrl}
                     alt={campaign.imageAlt}
                     width={campaign.imageWidth}
                     height={campaign.imageHeight}
-                    referrerPolicy="no-referrer"
                     loading="eager"
-                    decoding="async"
-                    onError={() => setImageFailed(true)}
-                    className="block w-full h-auto max-h-[56vh] object-contain mx-auto"
+                    decoding="sync"
+                    className="block w-full h-full object-contain mx-auto"
                   />
-                ) : (
-                  <div className="flex aspect-[4/5] w-full flex-col items-center justify-center bg-soft-sage/45 p-6 text-center">
-                    <p className="font-serif text-2xl font-medium text-evergreen">
-                      {campaign.modalTitle}
-                    </p>
-                    <p className="mt-2 text-xs uppercase tracking-[0.18em] text-warm-gold">
-                      {campaign.datesLabel}
-                    </p>
-                  </div>
-                )}
+                </div>
               </div>
 
               <div className="mt-5 text-center">

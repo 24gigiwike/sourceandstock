@@ -17,6 +17,8 @@ export interface CampaignConfig {
   modalSupportingCopy: string;
   sectionHeading: string;
   sectionSupportingCopy: string;
+  featureHeading: string;
+  featureSupportingCopy: string;
   ctaLabel: string;
   whatsappEntryKey: WhatsAppEntryKey;
   dismissStorageKey: string;
@@ -29,7 +31,7 @@ export const USA_SHOPPING_CAMPAIGN: CampaignConfig = {
   endDate: '2027-01-02',
   imageUrl: 'https://media.broadbrand.com.ng/image/IMG_0088.PNG',
   imageAlt:
-    'Source&Stock is going to the USA — December 21, 2026 to January 2, 2027. Send us your shopping list for beauty supplies, phones and gadgets, and electronics. A 7.5% service fee on the total order applies.',
+    'Source&Stock is going to the USA — shopping flyer for beauty supplies, phones and gadgets, and electronics.',
   imageWidth: 1122,
   imageHeight: 1402,
   eyebrow: 'Limited-Time Sourcing Campaign',
@@ -40,6 +42,9 @@ export const USA_SHOPPING_CAMPAIGN: CampaignConfig = {
   sectionHeading: 'The US market, within reach.',
   sectionSupportingCopy:
     'Have something in mind from the US? Let us help you source it.',
+  featureHeading: "Shopping in the USA? We've got you covered.",
+  featureSupportingCopy:
+    "From finding the right products to coordinating your shopping, Source&Stock makes shopping from the USA easier. Tell us what you're looking for, and we'll help you take it from there.",
   ctaLabel: 'ENQUIRE ABOUT USA SHOPPING',
   whatsappEntryKey: 'usaShopping',
   dismissStorageKey: 'source_and_stock_usa_campaign_dismissed_at',
@@ -97,5 +102,19 @@ export function dismissCampaignPopup(
     window.localStorage.setItem(campaign.dismissStorageKey, String(nowMs));
   } catch {
     // Ignore storage errors in restricted browsing contexts
+  }
+}
+
+/**
+ * Temporary dev-only preview flag (?previewCampaign=1 or ?previewCampaign=true).
+ * Always returns false in production builds (import.meta.env.DEV is statically false).
+ */
+export function isCampaignDevPreviewEnabled(): boolean {
+  if (!import.meta.env.DEV) return false;
+  try {
+    const value = new URLSearchParams(window.location.search).get('previewCampaign');
+    return value === '1' || value === 'true';
+  } catch {
+    return false;
   }
 }

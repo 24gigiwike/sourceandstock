@@ -75,7 +75,7 @@ export const WHATSAPP_MESSAGES: Record<WhatsAppEntryKey, { title: string; messag
   usaShopping: {
     title: 'USA Shopping Campaign',
     message:
-      "Hello Source&Stock! I'd like to enquire about your USA Shopping campaign (Dec 21, 2026 – Jan 2, 2027). I have items I'd like help sourcing from the US.",
+      "Hello Source&Stock, I'm interested in your USA Shopping campaign. I'd like to make an enquiry.",
   },
 };
 

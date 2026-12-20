@@ -411,8 +411,3 @@ export const BRAND_IDENTITY_CONTENT = {
     },
   ] as SourceCoreValue[],
 };
-
-export const INTRO_FLYER = {
-  imageUrl: 'https://media.broadbrand.com.ng/image/IMG_8960.JPG.jpeg',
-  alt: 'Source&Stock — Your Market Errands, Our Service!',
-};
